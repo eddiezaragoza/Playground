@@ -1,7 +1,7 @@
 // Moments: photo sharing + live slideshow for any event, at eddiezaragoza.com/e/<slug>.
 //   /e/owner             owner page: create events, list them with totals, reset a family password, delete
 //   /e/<slug>            guests (no account): pick photos on their phone, they upload and go into the album
-//   /e/<slug>/show#<k>   full-screen slideshow; the key is showToken(slug, showVersion)
+//   /e/<slug>/show#<k>   full-screen slideshow; the key is showToken(slug, epoch, showVersion)
 //   /e/<slug>/admin      family: settings, cover photo, hide/approve/delete, download everything, slideshow link
 //   /e/<slug>/card       printable QR card for the tables
 // Secrets (wrangler secret put): OWNER_KEY (owner password), SECRET (signs every cookie, link and password hash).
@@ -20,7 +20,7 @@ import SHARED_JS from './client/shared.js';
 import PRESETS_JS from './client/presets.js';
 import EXIF_JS from './client/exif-gps.js';
 import { TYPES, SCHEMES, STYLES, DEFAULT_SCHEME, DEFAULT_STYLE, WORDING_FIELDS, wording, validSlug } from './presets.js';
-import { safeEq, passwordHash, adminToken, showToken, ownerToken, personKey } from './crypto.js';
+import { safeEq, passwordHash, adminToken, showToken, ownerToken, personKey, newEpoch } from './crypto.js';
 import { respond, json, fail, esc, cleanText, cookieValue, readJson, readImage, photoResponse, qrSvg } from './http.js';
 
 export { EventStore } from './event.js';
@@ -197,7 +197,8 @@ async function owner(req, env, url, sub, registry, later) {
     if ((await registry.totalBytes()) >= LIMITS.accountBytes) return fail(507, 'Storage is full. Delete an old event first.');
     if (await registry.has(slug)) return fail(409, 'That address is already taken.');
     const stub = env.EVENTS.get(env.EVENTS.idFromName(slug));
-    const ok = await stub.init({ slug, name, type: b.type, scheme, style, pwHash: await passwordHash(env, slug, b.password), maxPhotos });
+    const epoch = newEpoch();
+    const ok = await stub.init({ slug, name, type: b.type, scheme, style, pwHash: await passwordHash(env, slug, epoch, b.password), maxPhotos, epoch });
     if (!ok) return fail(409, 'That address is already taken.'); // orphan storage: refuse rather than adopt it
     await registry.add(slug, name, b.type);
     return json({ ok: true, slug, url: `${url.origin}/e/${slug}` });
@@ -211,7 +212,9 @@ async function owner(req, env, url, sub, registry, later) {
     const b = (await readJson(req)) || {};
     if (action === 'password') {
       if (!goodPassword(b.password)) return fail(400, 'The family password needs at least 4 characters.');
-      const v = await stub.setPassword(await passwordHash(env, slug, b.password));
+      const cfg = await stub.config();
+      if (!cfg) return fail(404, 'Event not found.');
+      const v = await stub.setPassword(await passwordHash(env, slug, cfg.epoch || '', b.password));
       return v === null ? fail(404, 'Event not found.') : json({ ok: true });
     }
     if (action === 'delete') {
@@ -235,10 +238,11 @@ async function event(req, env, url, slug, sub, registry, later) {
   const stub = env.EVENTS.get(env.EVENTS.idFromName(slug));
   const cfg = await stub.config();
   if (!cfg) return method === 'GET' && !sub.startsWith('/api/') ? respond('Not found', 404, TEXT) : fail(404, 'Not found.');
+  const epoch = cfg.epoch || ''; // '' for events made before epochs existed (same tokens as before)
   const settings = pageSettings(cfg);
   const maxBytes = Number(env.MAX_BYTES) || LIMITS.eventBytes;
-  const adminTok = () => adminToken(env, slug, Number(cfg.pwVersion) || 1);
-  const showTok = () => showToken(env, slug, Number(cfg.showVersion) || 1);
+  const adminTok = () => adminToken(env, slug, epoch, Number(cfg.pwVersion) || 1);
+  const showTok = () => showToken(env, slug, epoch, Number(cfg.showVersion) || 1);
   const isAdmin = async () => safeEq(cookieValue(req, ADMIN_COOKIE), await adminTok());
   const syncTotals = (t) => { if (t) later(registry.update(slug, { photos: t.photos, bytes: t.bytes })); };
 
@@ -337,7 +341,7 @@ async function event(req, env, url, slug, sub, registry, later) {
     const who = await personKey(env, req);
     if (!(await stub.loginAttempt(who, 20, 200))) return fail(429, 'Too many wrong passwords today. Try again tomorrow.');
     const pw = body && typeof body.password === 'string' ? body.password : '';
-    if (!pw.trim() || !(await stub.checkPassword(await passwordHash(env, slug, pw)))) return fail(401, "That password isn't right.");
+    if (!pw.trim() || !(await stub.checkPassword(await passwordHash(env, slug, epoch, pw)))) return fail(401, "That password isn't right.");
     await stub.loginRefund(who);
     return json({ ok: true }, 200, { 'Set-Cookie': cookie(ADMIN_COOKIE, await adminTok(), base, 90 * 86400) });
   }
@@ -357,12 +361,12 @@ async function event(req, env, url, slug, sub, registry, later) {
   if (sub === '/api/password') {
     const b = await readJson(req);
     if (!b || !goodPassword(b.password)) return fail(400, 'The family password needs at least 4 characters.');
-    const v = await stub.setPassword(await passwordHash(env, slug, b.password));
-    return json({ ok: true }, 200, { 'Set-Cookie': cookie(ADMIN_COOKIE, await adminToken(env, slug, v), base, 90 * 86400) });
+    const v = await stub.setPassword(await passwordHash(env, slug, epoch, b.password));
+    return json({ ok: true }, 200, { 'Set-Cookie': cookie(ADMIN_COOKIE, await adminToken(env, slug, epoch, v), base, 90 * 86400) });
   }
   if (sub === '/api/show-link') {
     const v = await stub.newShowLink();
-    return json({ ok: true, showKey: await showToken(env, slug, v) });
+    return json({ ok: true, showKey: await showToken(env, slug, epoch, v) });
   }
   if (sub === '/api/cover') {
     const len = Number(req.headers.get('Content-Length'));

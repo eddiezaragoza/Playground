@@ -435,6 +435,10 @@ test('owner list shows totals (recount)', async () => {
 // ---------- delete ----------
 
 test('delete: needs the right confirm, removes everything, the address can be reused', async () => {
+  // credentials from the old event, to prove they don't carry over to a new event at the same address
+  const oldCookie = (await login(BB, 'pw-b')).cookie;
+  const oldShowKey = (await state(BB, oldCookie)).showKey;
+  assert.equal((await fetch(`${BB}/api/show`, { headers: { 'X-Show-Key': oldShowKey } })).status, 200);
   assert.equal((await owner(`/api/events/${SB}/delete`, { confirm: 'nope' })).status, 400);
   assert.equal((await owner(`/api/events/${SB}/delete`, { confirm: SB }, 'POST', '')).status, 401);
   assert.equal((await owner(`/api/events/${SB}/delete`, { confirm: SB })).status, 200);
@@ -450,4 +454,8 @@ test('delete: needs the right confirm, removes everything, the address can be re
   assert.equal(s.stats.photos, 0);
   assert.equal(s.settings.type, 'birthday');
   assert.equal(s.settings.scheme, 'lavender', 'old settings are gone');
+  assert.equal((await admin('/api/admin', null, 'GET', BB, oldCookie)).status, 401, 'old admin cookie is dead');
+  assert.equal((await fetch(`${BB}/api/show`, { headers: { 'X-Show-Key': oldShowKey } })).status, 403, 'old slideshow key is dead');
+  assert.notEqual(s.showKey, oldShowKey);
+  assert.equal((await login(BB, 'pw-b')).status, 401, 'old password does not work');
 });

@@ -26,7 +26,7 @@ export function wording(type, name, overrides = {}) {
   const out = {};
   for (const f of WORDING_FIELDS) {
     const v = overrides[f] !== undefined && overrides[f] !== null ? overrides[f] : base[f];
-    out[f] = String(v).replaceAll('{name}', name);
+    out[f] = String(v).replaceAll('{name}', () => name); // a function, so $& or $' in a name stays literal
   }
   return out;
 }

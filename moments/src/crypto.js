@@ -22,8 +22,15 @@ export function safeEq(a, b) {
   let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
   return d === 0;
 }
-export const passwordHash = (env, slug, pw) => hmac(env, `pw:${slug}:${String(pw).trim()}`);
-export const adminToken = (env, slug, v) => hmac(env, `admin:${slug}:${v}`);
-export const showToken = (env, slug, v) => hmac(env, `show:${slug}:${v}`);
+// `epoch` is random per event incarnation (set at EventStore.init), so deleting an event and creating the same
+// slug again never lets an old cookie, slideshow link or password hash work on the new event.
+// Events created before epochs existed have none: an empty epoch adds nothing, so their HMAC inputs are exactly
+// the old ones (`pw:<slug>:<pw>`, `admin:<slug>:<v>`, `show:<slug>:<v>`) and their logins, cookies and links keep working.
+// Slugs and epochs never contain ':', so the two forms can't be confused.
+const ep = (epoch) => (typeof epoch === 'string' && epoch ? `:${epoch}` : '');
+export const newEpoch = () => b64u(crypto.getRandomValues(new Uint8Array(16)));
+export const passwordHash = (env, slug, epoch, pw) => hmac(env, `pw:${slug}${ep(epoch)}:${String(pw).trim()}`);
+export const adminToken = (env, slug, epoch, v) => hmac(env, `admin:${slug}${ep(epoch)}:${v}`);
+export const showToken = (env, slug, epoch, v) => hmac(env, `show:${slug}${ep(epoch)}:${v}`);
 export const ownerToken = (env, v) => hmac(env, `owner:${v}`);
 export const personKey = (env, req) => hmac(env, `ip:${req.headers.get('CF-Connecting-IP') || 'local'}`).then((h) => h.slice(0, 22));

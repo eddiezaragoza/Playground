@@ -36,8 +36,9 @@ export class EventStore extends DurableObject {
   }
 
   // Creates the tables and the first settings. Returns false if the event already exists.
-  init({ slug, name, type, scheme, style, pwHash, maxPhotos }) {
-    if (this.exists() || typeof pwHash !== 'string' || !pwHash) return false;
+  // `epoch`: random per incarnation (crypto.newEpoch()); the password hash must already be made with it.
+  init({ slug, name, type, scheme, style, pwHash, maxPhotos, epoch }) {
+    if (this.exists() || typeof pwHash !== 'string' || !pwHash || typeof epoch !== 'string' || !epoch) return false;
     const sql = this.sql;
     this.ctx.storage.transactionSync(() => {
       sql.exec(`CREATE TABLE IF NOT EXISTS photos (
@@ -48,7 +49,7 @@ export class EventStore extends DurableObject {
       sql.exec('CREATE TABLE IF NOT EXISTS chunks (id TEXT NOT NULL, seq INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY (id, seq))');
       sql.exec('CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
       sql.exec('CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL)');
-      this.#put({ slug, name, type, scheme, style, pwHash, pwVersion: 1, showVersion: 1, maxPhotos, created: Date.now() });
+      this.#put({ slug, name, type, scheme, style, pwHash, epoch, pwVersion: 1, showVersion: 1, maxPhotos, created: Date.now() });
     });
     return true;
   }

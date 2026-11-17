@@ -49,3 +49,10 @@ test('style.css has a color block for every scheme, with every token', async () 
   }
   assert.ok(!/prefers-color-scheme/.test(css), 'schemes are fixed looks; no OS dark-mode override');
 });
+
+test('wording keeps $& and $\' in a name literal', () => {
+  const name = "A $& and $' B";
+  const w = wording('memorial', name, {});
+  assert.ok(w.intro.includes(name), w.intro);
+  assert.equal(wording('birthday', name, { kicker: 'For {name}!' }).kicker, `For ${name}!`);
+});
