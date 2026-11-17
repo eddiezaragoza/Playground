@@ -23,7 +23,7 @@ function render() {
   const { settings, stats, guestUrl, showKey } = state;
   const mb = (stats.bytes / 1048576).toFixed(0);
   $('stats').innerHTML = '';
-  for (const [n, label] of [[stats.photos, 'photos shared'], [stats.pending, 'waiting for you'], [stats.hidden, 'hidden'], [`${mb} MB`, 'of 3,000 MB used']]) {
+  for (const [n, label] of [[stats.photos, 'photos shared'], [stats.pending, 'waiting for you'], [stats.hidden, 'hidden'], [`${mb} MB`, `of ${Math.round((state.maxBytes || 3145728000) / 1048576).toLocaleString()} MB used`]]) {
     const d = document.createElement('div');
     d.innerHTML = '<strong></strong><span></span>';
     d.querySelector('strong').textContent = n;

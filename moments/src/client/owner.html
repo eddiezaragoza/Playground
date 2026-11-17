@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Moments · Owner</title>
+<link rel="stylesheet" href="__BASE__/a/style.css">
+<script type="module" src="__BASE__/a/owner.js"></script>
+</head>
+<body class="admin" data-base="__BASE__">
+<main class="wrap wide">
+  <header class="admin-head">
+    <div>
+      <p class="kicker">Moments</p>
+      <h1>Your events</h1>
+    </div>
+    <button type="button" id="logout" class="button small secondary" hidden>Sign out</button>
+  </header>
+
+  <section class="card narrow" id="login" hidden>
+    <h2>Sign in</h2>
+    <form id="login-form">
+      <label class="field"><span>Owner password</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="stats" id="stats"></section>
+
+    <section class="card">
+      <h2>Events</h2>
+      <div class="grid" id="events"></div>
+    </section>
+
+    <section class="card">
+      <h2>New event</h2>
+      <form id="create-form" class="settings">
+        <label class="field"><span>Address</span><input id="c-slug" maxlength="40" required placeholder="smith-wedding" autocapitalize="off" spellcheck="false"></label>
+        <p class="hint" id="c-preview"></p>
+        <label class="field"><span>Name</span><input id="c-name" maxlength="60" required placeholder="Ana &amp; Luis"></label>
+        <label class="field"><span>Kind of event</span><select id="c-type"></select></label>
+        <label class="field"><span>Family password</span><input id="c-password" type="text" minlength="4" required autocomplete="off"></label>
+        <div class="row"><button class="button small" type="submit">Create event</button><span class="saved" id="c-saved"></span></div>
+        <p class="error" id="c-error" role="alert"></p>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>
