@@ -98,9 +98,25 @@
           <p class="hint">Shown at the top of the guest page, on the QR cards and on the slideshow's title card.</p>
           <div class="row">
             <label class="button small" for="cover-file">Choose cover photo</label>
+            <button type="button" class="button small secondary" id="cover-adjust" hidden>Adjust</button>
             <button type="button" class="button small secondary" id="cover-remove">Remove</button>
           </div>
           <input type="file" id="cover-file" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="crop" id="crop" hidden>
+        <h3>Position the cover photo</h3>
+        <p class="hint">Drag the photo to move it. Zoom with the slider, by pinching, or with the mouse wheel. The circle shows exactly what guests will see.</p>
+        <div class="crop-view" id="crop-view" tabindex="0" role="group" aria-label="Cover photo position. Arrow keys move the photo, plus and minus zoom.">
+          <canvas id="crop-canvas"></canvas>
+          <div class="crop-mask" aria-hidden="true"></div>
+        </div>
+        <label class="field crop-zoom"><span>Zoom</span><input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></label>
+        <p class="error" id="crop-error" role="alert"></p>
+        <div class="row">
+          <button type="button" class="button small" id="crop-save">Save cover</button>
+          <button type="button" class="button small secondary" id="crop-cancel">Cancel</button>
+          <span class="hint" id="crop-status" role="status"></span>
         </div>
       </div>
     </section>

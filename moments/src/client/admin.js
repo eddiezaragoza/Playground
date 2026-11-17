@@ -1,6 +1,6 @@
 // Family page: sign in, edit the page (kind of event, colors, slideshow style, wording), set the cover,
 // approve/hide/delete photos, change the family password, make a new slideshow link, download everything.
-import { BASE, api, postJson, renderCover, shrink } from './shared.js';
+import { BASE, api, postJson, renderCover } from './shared.js';
 import { TYPES, SCHEMES, STYLES, WORDING_FIELDS } from './presets.js';
 
 const $ = (id) => document.getElementById(id);
@@ -104,6 +104,7 @@ function render() {
   const cp = $('cover-preview');
   cp.dataset.cover = settings.coverVersion ? `${BASE}/cover?v=${settings.coverVersion}` : '';
   renderCover(cp);
+  $('cover-adjust').hidden = !settings.coverVersion;
   renderGrid();
 }
 
@@ -244,14 +245,139 @@ $('password-form').addEventListener('submit', async (e) => {
   } catch (err) { $('pw-error').textContent = err.message; }
 });
 
-$('cover-file').addEventListener('change', async (e) => {
+// ---------- cover photo: crop and center in the page ----------
+// The editor's square is exactly the saved cover; the circle on top is what the round frames show.
+const crop = { bmp: null, cx: 0, cy: 0, zoom: 1, pointers: new Map(), pinch: 0 };
+const cropView = $('crop-view');
+const cropCanvas = $('crop-canvas');
+const cropSide = () => cropView.clientWidth;
+const cropScale = () => Math.max(cropSide() / crop.bmp.width, cropSide() / crop.bmp.height) * crop.zoom;
+
+// Keep the photo covering the whole square (no empty space can reach the circle).
+function clampCrop() {
+  const half = cropSide() / 2 / cropScale();
+  crop.cx = Math.min(Math.max(crop.cx, half), crop.bmp.width - half);
+  crop.cy = Math.min(Math.max(crop.cy, half), crop.bmp.height - half);
+}
+function drawCrop() {
+  if (!crop.bmp) return;
+  const v = cropSide();
+  const dpr = window.devicePixelRatio || 1;
+  if (cropCanvas.width !== Math.round(v * dpr)) { cropCanvas.width = cropCanvas.height = Math.round(v * dpr); }
+  clampCrop();
+  const s = cropScale();
+  const g = cropCanvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, v, v);
+  g.drawImage(crop.bmp, v / 2 - crop.cx * s, v / 2 - crop.cy * s, crop.bmp.width * s, crop.bmp.height * s);
+  $('crop-zoom').value = String(crop.zoom);
+}
+function setZoom(z) { crop.zoom = Math.min(4, Math.max(1, z)); drawCrop(); }
+function moveBy(dx, dy) { const s = cropScale(); crop.cx -= dx / s; crop.cy -= dy / s; drawCrop(); }
+
+function closeCrop() {
+  $('crop').hidden = true;
+  crop.bmp?.close?.();
+  crop.bmp = null;
+  crop.pointers.clear();
+}
+async function openCrop(source) {
+  closeCrop();
+  $('crop').hidden = false;
+  $('crop-error').textContent = '';
+  $('crop-status').textContent = 'Loading…';
+  cropView.hidden = false;
+  $('crop-save').disabled = true;
+  let bmp = null;
+  try { bmp = await createImageBitmap(source, { imageOrientation: 'from-image' }); } catch {
+    try { bmp = await createImageBitmap(source); } catch { bmp = null; }
+  }
+  $('crop-status').textContent = '';
+  if (!bmp) {
+    cropView.hidden = true;
+    $('crop-error').textContent = "This photo type can't be read here. Try a JPEG or a screenshot.";
+    return;
+  }
+  crop.bmp = bmp;
+  crop.cx = bmp.width / 2;
+  crop.cy = bmp.height / 2;
+  crop.zoom = 1;
+  $('crop-save').disabled = false;
+  drawCrop();
+  $('crop').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  cropView.focus({ preventScroll: true });
+}
+
+cropView.addEventListener('pointerdown', (e) => {
+  cropView.setPointerCapture(e.pointerId);
+  crop.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  crop.pinch = 0;
+});
+cropView.addEventListener('pointermove', (e) => {
+  const prev = crop.pointers.get(e.pointerId);
+  if (!prev || !crop.bmp) return;
+  const now = { x: e.clientX, y: e.clientY };
+  crop.pointers.set(e.pointerId, now);
+  if (crop.pointers.size === 1) { moveBy(now.x - prev.x, now.y - prev.y); return; }
+  const [a, b] = [...crop.pointers.values()];
+  const d = Math.hypot(a.x - b.x, a.y - b.y);
+  if (crop.pinch) setZoom(crop.zoom * (d / crop.pinch));
+  crop.pinch = d;
+});
+const pointerUp = (e) => { crop.pointers.delete(e.pointerId); crop.pinch = 0; };
+cropView.addEventListener('pointerup', pointerUp);
+cropView.addEventListener('pointercancel', pointerUp);
+cropView.addEventListener('wheel', (e) => { if (!crop.bmp) return; e.preventDefault(); setZoom(crop.zoom * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+cropView.addEventListener('keydown', (e) => {
+  if (!crop.bmp) return;
+  const step = e.shiftKey ? 40 : 10;
+  const keys = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+  if (keys[e.key]) { e.preventDefault(); moveBy(...keys[e.key]); }
+  else if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(crop.zoom * 1.1); }
+  else if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(crop.zoom / 1.1); }
+});
+$('crop-zoom').addEventListener('input', (e) => setZoom(Number(e.target.value)));
+window.addEventListener('resize', drawCrop);
+$('crop-cancel').addEventListener('click', closeCrop);
+
+$('crop-save').addEventListener('click', async () => {
+  if (!crop.bmp) return;
+  const side = cropSide() / cropScale(); // the visible square, in photo pixels
+  const out = Math.max(1, Math.min(1200, Math.round(side)));
+  const c = document.createElement('canvas');
+  c.width = c.height = out;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, out, out);
+  g.drawImage(crop.bmp, crop.cx - side / 2, crop.cy - side / 2, side, side, 0, 0, out, out);
+  const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.9));
+  c.width = c.height = 0;
+  if (!blob) { $('crop-error').textContent = 'Could not make the cover. Please try again.'; return; }
+  const form = new FormData();
+  form.append('photo', blob, 'cover.jpg');
+  $('crop-save').disabled = true;
+  $('crop-status').textContent = 'Saving…';
+  try {
+    await api('/api/cover', { method: 'POST', body: form });
+    closeCrop();
+    refresh();
+  } catch (err) {
+    $('crop-error').textContent = err.message;
+    $('crop-save').disabled = false;
+  } finally { $('crop-status').textContent = ''; }
+});
+
+$('cover-file').addEventListener('change', (e) => {
   const file = e.target.files[0];
   e.target.value = '';
-  if (!file) return;
-  const small = await shrink(file, 1600, 0.9);
-  const form = new FormData();
-  form.append('photo', small ? small.photo : file, 'cover.jpg');
-  try { await api('/api/cover', { method: 'POST', body: form }); refresh(); } catch (err) { alert(err.message); }
+  if (file) openCrop(file);
+});
+$('cover-adjust').addEventListener('click', async () => {
+  try {
+    const res = await fetch(`${BASE}/cover?v=${state.settings.coverVersion}`, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('Could not load the cover photo.');
+    openCrop(await res.blob());
+  } catch (err) { $('crop').hidden = false; cropView.hidden = true; $('crop-save').disabled = true; $('crop-error').textContent = err.message; }
 });
 $('cover-remove').addEventListener('click', async () => {
   if (!confirm('Remove the cover photo?')) return;
