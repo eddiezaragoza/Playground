@@ -133,8 +133,8 @@ function finish() {
   const { done, failed } = updateBar();
   const retryable = queue.filter((q) => q.state === 'failed' && !q.final).length;
   if (failed === 0) {
-    $('status-title').textContent = 'Thank you 💜';
-    $('status-text').textContent = done === 1 ? 'Your photo was shared with the family.' : `All ${done} photos were shared with the family.`;
+    $('status-title').textContent = 'Thank you ♥';
+    $('status-text').textContent = done === 1 ? 'Your photo was shared.' : `All ${done} photos were shared.`;
   } else {
     $('status-title').textContent = done ? `${done} shared, ${failed} didn't go through` : "Your photos didn't go through";
     $('status-text').textContent = retryable ? 'You can try those again below.' : 'See the notes next to each photo.';
