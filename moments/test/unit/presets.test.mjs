@@ -35,3 +35,17 @@ test('slug rules', () => {
   assert.ok(validSlug('smith-wedding'));
   for (const bad of ['ab', 'owner', 'a', 'api', 'Smith', 'x'.repeat(41), '-lead', 'trail-', 'two--dash', 'sp ace']) assert.ok(!validSlug(bad), bad);
 });
+
+test('style.css has a color block for every scheme, with every token', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../../src/client/style.css', import.meta.url), 'utf8');
+  for (const s of SCHEMES) {
+    const m = css.match(new RegExp(`html\\[data-scheme="${s.id}"\\][^{]*\\{([^}]*)\\}`));
+    assert.ok(m, `style.css has no block for scheme ${s.id}`);
+    const toks = { bg: s.bg, card: s.card, ink: s.ink, muted: s.muted, line: s.line, accent: s.accent,
+      'accent-ink': s.accentInk, 'accent-soft': s.soft, show: s.show, glow: s.glow };
+    for (const [k, v] of Object.entries(toks)) assert.ok(m[1].includes(`--${k}:${v};`), `${s.id} --${k} should be ${v}`);
+    assert.ok(m[1].includes(`color-scheme: ${s.id === 'midnight' ? 'dark' : 'light'}`), `${s.id} color-scheme`);
+  }
+  assert.ok(!/prefers-color-scheme/.test(css), 'schemes are fixed looks; no OS dark-mode override');
+});

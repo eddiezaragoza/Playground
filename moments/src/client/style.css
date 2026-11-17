@@ -1,25 +1,19 @@
+/* Shared tokens. Colors come from the event's scheme (src/presets.js SCHEMES), one block each below. */
 :root {
-  --bg: #f7f3ee;
-  --card: #ffffff;
-  --ink: #2b2433;
-  --muted: #6b6273;
-  --line: #e6dfd6;
-  --accent: #6b4c8a;
-  --accent-ink: #ffffff;
-  --accent-soft: #efe8f5;
   --ok: #2f7a4f;
   --bad: #b03a3a;
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not(.show) {
-    --bg: #1c1820; --card: #26212b; --ink: #f1ecf4; --muted: #b3a9bb; --line: #3a3340;
-    --accent: #b596d6; --accent-ink: #1c1820; --accent-soft: #332b3b; --ok: #6fcf97; --bad: #f08585;
-    color-scheme: dark;
-  }
-}
+/* Lavender is also the fallback for a page with no (or an unknown) scheme. */
+:root, html[data-scheme="lavender"] { --bg:#f7f3ee; --card:#ffffff; --ink:#2b2433; --muted:#6b6273; --line:#e6dfd6; --accent:#6b4c8a; --accent-ink:#ffffff; --accent-soft:#efe8f5; --show:#120e16; --glow:#3a2d47; color-scheme: light; }
+html[data-scheme="sage"] { --bg:#f2f4ef; --card:#ffffff; --ink:#22302a; --muted:#55635b; --line:#dde3da; --accent:#4a7559; --accent-ink:#ffffff; --accent-soft:#e3eee5; --show:#0e1410; --glow:#2c3d31; color-scheme: light; }
+html[data-scheme="navy"] { --bg:#f5f3ee; --card:#ffffff; --ink:#1b2340; --muted:#5b6178; --line:#e3e0d6; --accent:#1f3a68; --accent-ink:#ffffff; --accent-soft:#f1e6c8; --show:#0b1022; --glow:#24304f; color-scheme: light; }
+html[data-scheme="blush"] { --bg:#fbf3f1; --card:#ffffff; --ink:#3a2629; --muted:#73595d; --line:#f0dfdb; --accent:#a84a61; --accent-ink:#ffffff; --accent-soft:#f8e2e6; --show:#1a0f12; --glow:#4a2a33; color-scheme: light; }
+html[data-scheme="ocean"] { --bg:#eef4f6; --card:#ffffff; --ink:#16303a; --muted:#4e6870; --line:#d6e4e8; --accent:#1b6f80; --accent-ink:#ffffff; --accent-soft:#d9ecf0; --show:#08151a; --glow:#1d3a44; color-scheme: light; }
+html[data-scheme="sunflower"] { --bg:#fffaf0; --card:#ffffff; --ink:#2e2a1e; --muted:#665d48; --line:#efe4cc; --accent:#a0590e; --accent-ink:#ffffff; --accent-soft:#fcebc6; --show:#16120a; --glow:#3e3218; color-scheme: light; }
+html[data-scheme="classic"] { --bg:#fafafa; --card:#ffffff; --ink:#111111; --muted:#5f5f5f; --line:#e2e2e2; --accent:#111111; --accent-ink:#ffffff; --accent-soft:#ececec; --show:#000000; --glow:#2a2a2a; color-scheme: light; }
+html[data-scheme="midnight"] { --bg:#14161c; --card:#1d2029; --ink:#ece9e2; --muted:#a3a3ad; --line:#2c303b; --accent:#d6b26e; --accent-ink:#14161c; --accent-soft:#2a2b33; --show:#07080b; --glow:#2a2a33; --ok:#6fcf97; --bad:#f08585; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.5 var(--sans); }
@@ -38,6 +32,7 @@ em { color: var(--muted); font-style: normal; font-size: .9em; }
 
 /* ---------- guest ---------- */
 .hero { text-align: center; padding: 8px 0 18px; }
+.kicker:empty { display: none; }
 .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--muted); margin: 14px 0 4px; }
 .subtitle { color: var(--muted); font-size: 1.05rem; }
 .cover { width: 168px; height: 168px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: var(--accent-soft); border: 4px solid var(--card); box-shadow: 0 4px 18px rgb(0 0 0 / 12%); display: grid; place-items: center; }
@@ -60,7 +55,7 @@ textarea { resize: vertical; }
 
 .big-button { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 76px; margin: 8px 0 12px;
   padding: 16px 20px; border: 0; border-radius: 16px; background: var(--accent); color: var(--accent-ink);
-  font: 700 1.25rem/1.25 var(--sans); text-align: center; cursor: pointer; box-shadow: 0 4px 14px rgb(107 76 138 / 30%); }
+  font: 700 1.25rem/1.25 var(--sans); text-align: center; cursor: pointer; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 30%, transparent); }
 .big-button .icon { font-size: 1.7rem; }
 .big-button:active { transform: translateY(1px); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 18px;
@@ -136,7 +131,7 @@ textarea { resize: vertical; }
 .slide .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
 .title-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px;
-  background: radial-gradient(ellipse at center, #3a2d47 0%, #120e16 75%); }
+  background: radial-gradient(ellipse at center, var(--glow) 0%, var(--show) 75%); }
 .title-card .cover { border-color: rgb(255 255 255 / 85%); background: #2b2233; }
 .title-card .cover.initial { color: #d9c6ec; }
 .title-card .kicker { color: #cfc3da; font-size: 1.1rem; margin-top: 28px; }
@@ -163,7 +158,7 @@ textarea { resize: vertical; }
 
 /* ---------- printable QR cards ---------- */
 .cards { background: #fff; color: #1d1722; }
-.print-tip { text-align: center; padding: 12px 16px; background: #f3eef7; margin: 0; font-size: .95rem; }
+.print-tip { text-align: center; padding: 12px 16px; background: var(--accent-soft); color: var(--ink); margin: 0; font-size: .95rem; }
 .sheet { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 8.5in; margin: 0 auto; }
 .qr-card { text-align: center; padding: .3in .25in; border: 1px dashed #bbb; display: flex; flex-direction: column; align-items: center; break-inside: avoid; }
 .qr-card .kicker { margin-top: 10px; color: #6b6273; }
@@ -172,7 +167,7 @@ textarea { resize: vertical; }
 .qr-card .qr { width: 1.6in; height: 1.6in; }
 .qr-card .how { font-size: .8rem; color: #4c4354; margin: 8px 0 2px; max-width: 2.8in; }
 .qr-card .url { font: 600 .85rem ui-monospace, Menlo, Consolas, monospace; margin: 0; }
-.cards .cover { box-shadow: none; border-color: #fff; background: #efe8f5; }
+.cards .cover { box-shadow: none; border-color: #fff; background: var(--accent-soft); }
 @media (max-width: 600px) { .sheet { grid-template-columns: 1fr; } }
 @media print {
   .no-print { display: none; }
