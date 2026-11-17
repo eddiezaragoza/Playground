@@ -16,7 +16,7 @@ export async function hmac(env, msg) {
 }
 // Constant-time compare that works in both Workers and Node (no crypto.subtle.timingSafeEqual needed).
 export function safeEq(a, b) {
-  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b || a.length !== b.length) return false;
   const x = enc.encode(a), y = enc.encode(b);
   if (x.length !== y.length) return false;
   let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];

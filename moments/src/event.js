@@ -14,6 +14,7 @@ const MB = 1024 * 1024;
 const CHUNK = MB;
 const ORIGINAL_MAX = 30 * MB; // one full-size original
 const PART_MAX = 8 * MB; // one upload request of an original; ≤ 8 chunks, so seq = part * 100 + i never collides
+const MAX_PARTS = 8; // 8 x 8 MB is already more than ORIGINAL_MAX
 const ORIGINAL_WINDOW = 2 * 3600 * 1000; // originals must arrive within 2 h of the slideshow copy
 const MISSING_AFTER = 3600 * 1000; // stats() counts originals still missing after 1 h
 const today = () => new Date().toISOString().slice(0, 10);
@@ -36,7 +37,7 @@ export class EventStore extends DurableObject {
 
   // Creates the tables and the first settings. Returns false if the event already exists.
   init({ slug, name, type, scheme, style, pwHash, maxPhotos }) {
-    if (this.exists()) return false;
+    if (this.exists() || typeof pwHash !== 'string' || !pwHash) return false;
     const sql = this.sql;
     this.ctx.storage.transactionSync(() => {
       sql.exec(`CREATE TABLE IF NOT EXISTS photos (
@@ -263,10 +264,14 @@ export class EventStore extends DurableObject {
   }
 
   // ---------- originals (full size, for the album download) ----------
+  // Drops the parts so the browser can start over, but only while the original is still uploading: an
+  // overlapping bad finish must never wipe an original that another request just finished.
   #resetOriginal(id) {
     this.ctx.storage.transactionSync(() => {
+      const row = this.sql.exec('SELECT orig_state FROM photos WHERE id = ?', id).toArray()[0];
+      if (!row || row.orig_state !== 'uploading') return;
       this.sql.exec('DELETE FROM chunks WHERE id = ?', origId(id));
-      this.sql.exec("UPDATE photos SET orig_state = 'uploading', orig_parts = 0, orig_size = 0, orig_type = NULL WHERE id = ?", id);
+      this.sql.exec("UPDATE photos SET orig_parts = 0, orig_size = 0, orig_type = NULL WHERE id = ? AND orig_state = 'uploading'", id);
     });
   }
 
@@ -288,6 +293,7 @@ export class EventStore extends DurableObject {
     if (!r.row) return r;
     const row = r.row;
     const u8 = new Uint8Array(bytes);
+    if (Number.isInteger(part) && part >= MAX_PARTS) return { status: 413, error: 'This photo is too big.' };
     if (!Number.isInteger(part) || part !== row.orig_parts) return { status: 409, error: 'Parts must arrive in order.' };
     if (u8.length === 0 || u8.length > PART_MAX) return { status: 413, error: 'This part is too big.' };
     if (row.orig_size + u8.length > ORIGINAL_MAX) return { status: 413, error: 'This photo is too big.' };

@@ -22,6 +22,7 @@ test('safeEq and hmac edge cases', async () => {
   assert.equal(safeEq('abc', 'abd'), false);
   assert.equal(safeEq('abc', 'ab'), false);
   assert.equal(safeEq(null, 'a'), false);
+  assert.equal(safeEq('', ''), false, 'empty never matches');
   await assert.rejects(() => hmac({}, 'x'), /SECRET/);
 });
 test('sniff recognises HEIC and readImage honours the allowed set', async () => {
