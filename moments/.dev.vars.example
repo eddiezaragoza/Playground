@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev`. Never commit .dev.vars.
+OWNER_KEY=test-owner-password
+SECRET=test-secret-0123456789abcdef0123456789abcdef
+UPLOADS_PER_PERSON=12

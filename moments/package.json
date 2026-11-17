@@ -1,0 +1,22 @@
+{
+  "name": "moments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "predev": "node scripts/sync-shared.mjs",
+    "deploy": "wrangler deploy",
+    "predeploy": "node scripts/sync-shared.mjs",
+    "test:unit": "node --test test/unit/",
+    "pretest:unit": "node scripts/sync-shared.mjs",
+    "test:e2e": "node --test test/e2e.test.mjs",
+    "pretest:e2e": "node scripts/sync-shared.mjs",
+    "test:ui": "node test/ui/smoke.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "qrcode-generator": "1.4.4"
+  }
+}
