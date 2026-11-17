@@ -57,6 +57,7 @@ function pageSettings(cfg) {
     subtitle: w.subtitle,
     intro: w.intro,
     approval: cfg.approval === '1',
+    guestShow: cfg.guestShow !== '0', // missing = on (events made before this setting)
     coverVersion: cfg.coverVersion || '',
     type: cfg.type,
     scheme: cfg.scheme || DEFAULT_SCHEME,
@@ -86,6 +87,7 @@ function fill(html, base, s, origin) {
     TITLE_KICKER: w.titleKicker || '',
     CARD_ASK: w.cardAsk || '',
     NOTE_PLACEHOLDER: w.notePlaceholder || '',
+    WATCH_HIDDEN: s.guestShow ? '' : 'hidden',
   };
   return html.replace(/__([A-Z]+(?:_[A-Z]+)*)__/g, (m, k) => (k in values ? esc(values[k]) : m));
 }
@@ -110,6 +112,7 @@ function cleanSettings(b) {
   }
   for (const f of WORDING_FIELDS) if (b[f] !== undefined && b[f] !== null) out[f] = cleanText(b[f], TEXT_CAPS[f] || 200);
   if (b.approval !== undefined && b.approval !== null) out.approval = b.approval === true || b.approval === '1' || b.approval === 1;
+  if (b.guestShow !== undefined && b.guestShow !== null) out.guestShow = b.guestShow === true || b.guestShow === '1' || b.guestShow === 1;
   if (b.type !== undefined && b.type !== null) { if (!TYPE_IDS.has(b.type)) return { error: 'Unknown event type.' }; out.type = b.type; }
   if (b.scheme !== undefined && b.scheme !== null) { if (!SCHEME_IDS.has(b.scheme)) return { error: 'Unknown color scheme.' }; out.scheme = b.scheme; }
   if (b.style !== undefined && b.style !== null) { if (!STYLE_IDS.has(b.style)) return { error: 'Unknown slideshow style.' }; out.style = b.style; }
@@ -272,7 +275,8 @@ async function event(req, env, url, slug, sub, registry, later) {
     }
 
     if (sub === '/api/show') {
-      const ok = safeEq(req.headers.get('X-Show-Key') || '', await showTok()) || (await isAdmin());
+      // Guests may watch without a key when the family allows it (live photos only, like /p/<id>).
+      const ok = settings.guestShow || safeEq(req.headers.get('X-Show-Key') || '', await showTok()) || (await isAdmin());
       if (!ok) return fail(403, 'This slideshow link is not valid. Copy it again from the admin page.');
       const photos = (await stub.list(true)).map(({ id, ts, name, note }) => ({ id, ts, name, note }));
       return json({ name: settings.name, subtitle: settings.subtitle, coverVersion: settings.coverVersion,

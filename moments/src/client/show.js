@@ -9,6 +9,7 @@ const SECONDS = Math.min(60, Math.max(3, Number(params.get('s')) || 7));
 const POLL_MS = 20000;
 const TITLE_EVERY = 25; // show the "In loving memory" card again after this many photos
 const key = location.hash.slice(1);
+const guest = !key; // a guest from the guest page (allowed when the family turned on "Guests can watch")
 
 renderCover(document.querySelector('#title-card .cover'));
 
@@ -23,7 +24,7 @@ let timer = null;
 let paused = false;
 let started = false;
 let showCaptions = params.get('captions') !== '0';
-let showQr = params.get('qr') !== '0';
+let showQr = params.has('qr') ? params.get('qr') !== '0' : !guest; // guests are already on the guest page
 let lastId = null;
 const awake = keepAwake();
 
@@ -35,7 +36,7 @@ function shuffle(a) {
 async function load(first) {
   let data;
   try {
-    data = await api('/api/show', { headers: { 'X-Show-Key': key } });
+    data = await api('/api/show', { headers: key ? { 'X-Show-Key': key } : {} });
   } catch (e) {
     if (e.status === 403 || e.status === 401) {
       $('start-msg').textContent = e.message;
@@ -189,5 +190,10 @@ document.addEventListener('mousemove', () => {
 document.addEventListener('dblclick', () => started && toggleFullscreen());
 
 $('go').addEventListener('click', start);
+// Phones have no keyboard: for guests a tap on the left third goes back, anywhere else goes forward.
+if (guest) {
+  document.querySelector('.start-box .keys').textContent = 'Tap the right side for the next photo, the left side to go back.';
+  $('stage').addEventListener('click', (e) => { if (started) advance(e.clientX < innerWidth / 3 ? -1 : 1); });
+}
 applyToggles();
 load(true);

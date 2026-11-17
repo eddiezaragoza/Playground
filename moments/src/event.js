@@ -22,7 +22,7 @@ const STATUSES = new Set(['live', 'pending', 'hidden']);
 const TYPE_IDS = new Set(Object.keys(TYPES));
 const SCHEME_IDS = new Set(SCHEMES.map((s) => s.id));
 const STYLE_IDS = new Set(STYLES.map((s) => s.id));
-const PLAIN_SETTINGS = ['name', 'approval', 'type', 'scheme', 'style'];
+const PLAIN_SETTINGS = ['name', 'approval', 'type', 'scheme', 'style', 'guestShow'];
 const origId = (id) => `o:${id}`;
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -115,7 +115,7 @@ export class EventStore extends DurableObject {
     this.ctx.storage.transactionSync(() => {
       for (const k of PLAIN_SETTINGS) {
         if (v[k] === undefined) continue;
-        if (k === 'approval') this.#put({ approval: v.approval === true || v.approval === '1' || v.approval === 1 ? '1' : '0' });
+        if (k === 'approval' || k === 'guestShow') this.#put({ [k]: v[k] === true || v[k] === '1' || v[k] === 1 ? '1' : '0' });
         else if (k === 'type' && !TYPE_IDS.has(v.type)) continue;
         else if (k === 'scheme' && !SCHEME_IDS.has(v.scheme)) continue;
         else if (k === 'style' && !STYLE_IDS.has(v.style)) continue;

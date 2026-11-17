@@ -55,6 +55,7 @@ function updatePlaceholders() {
 function fillForm(settings) {
   $('s-name').value = settings.name;
   $('s-approval').checked = settings.approval;
+  $('s-guestshow').checked = settings.guestShow !== false;
   $('s-type').value = settings.type in TYPES ? settings.type : 'custom';
   $('s-scheme').value = settings.scheme;
   $('s-style').value = settings.style;
@@ -212,7 +213,7 @@ $('settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('settings-error').textContent = '';
   const body = {
-    name: $('s-name').value, approval: $('s-approval').checked,
+    name: $('s-name').value, approval: $('s-approval').checked, guestShow: $('s-guestshow').checked,
     type: $('s-type').value, scheme: $('s-scheme').value, style: $('s-style').value,
   };
   // Only wording the family edited is sent. Untouched boxes keep following the event type and the name;

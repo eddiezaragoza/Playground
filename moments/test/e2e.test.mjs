@@ -102,6 +102,34 @@ test('admin login: wrong password refused, right one sets a cookie', async () =>
   await admin('/api/settings', { approval: false });
 });
 
+test('guests can watch the slideshow without a key while guestShow is on (live photos only)', async () => {
+  let s = await state();
+  assert.equal(s.settings.guestShow, true, 'on by default');
+  assert.match(await (await fetch(B)).text(), /<a class="button secondary watch" href="\/e\/t\d+a\/show" >/, 'guest page shows the button');
+  const live = await upload({ name: 'Live one', from: ip(40) });
+  const hid = await upload({ name: 'Hidden one', from: ip(40) });
+  await admin(`/api/photo/${hid.body.id}`, { status: 'hidden' });
+  await admin('/api/settings', { approval: true });
+  const wait = await upload({ name: 'Waiting one', from: ip(40) });
+  assert.equal(wait.body.status, 'pending');
+  await admin('/api/settings', { approval: false });
+  let r = await fetch(`${B}/api/show`);
+  assert.equal(r.status, 200, 'no key needed');
+  const ids = (await r.json()).photos.map((p) => p.id);
+  assert.ok(ids.includes(live.body.id));
+  assert.ok(!ids.includes(hid.body.id) && !ids.includes(wait.body.id), 'hidden and waiting photos never show');
+
+  const off = await admin('/api/settings', { guestShow: false });
+  assert.equal(off.body.settings.guestShow, false);
+  assert.match(await (await fetch(B)).text(), /<a class="button secondary watch" href="\/e\/t\d+a\/show" hidden>/, 'button hidden');
+  assert.equal((await fetch(`${B}/api/show`)).status, 403, 'off: key needed again');
+  assert.equal((await fetch(`${B}/api/show`, { headers: { 'X-Show-Key': s.showKey } })).status, 200);
+  assert.equal((await fetch(`${B}/api/show`, { headers: { Cookie: cookie } })).status, 200, 'admin cookie still works');
+  for (const id of [live.body.id, hid.body.id, wait.body.id]) await admin(`/api/photo/${id}`, { action: 'delete' });
+  s = await state();
+  assert.equal(s.settings.guestShow, false, 'stays off (the rest of the suite expects keys)');
+});
+
 test('guests upload photos; the slideshow sees them with name and note', async () => {
   const { showKey } = await state();
   const a = await upload({ name: 'Aunt Linda', note: 'Lake Tahoe, 1987 <3', thumb: JPEG(300) });
@@ -290,6 +318,8 @@ test("isolation: one event's cookie, slideshow key and photo ids don't work on a
   cookie = (await login(B, PASSWORD)).cookie;
   const s = await state();
   assert.equal((await admin('/api/admin', null, 'GET', BB)).status, 401);
+  const cbb = (await login(BB, 'pw-b')).cookie;
+  assert.equal((await admin('/api/settings', { guestShow: false }, 'POST', BB, cbb)).status, 200);
   assert.equal((await fetch(`${BB}/api/show`, { headers: { 'X-Show-Key': s.showKey } })).status, 403);
   const p = s.photos.find((x) => x.status === 'live');
   assert.equal((await fetch(`${B}/p/${p.id}`)).status, 200);
@@ -455,6 +485,8 @@ test('delete: needs the right confirm, removes everything, the address can be re
   assert.equal(s.settings.type, 'birthday');
   assert.equal(s.settings.scheme, 'lavender', 'old settings are gone');
   assert.equal((await admin('/api/admin', null, 'GET', BB, oldCookie)).status, 401, 'old admin cookie is dead');
+  assert.equal(s.settings.guestShow, true, 'guestShow back to its default (on)');
+  await admin('/api/settings', { guestShow: false }, 'POST', BB, cb); // so the key decides below
   assert.equal((await fetch(`${BB}/api/show`, { headers: { 'X-Show-Key': oldShowKey } })).status, 403, 'old slideshow key is dead');
   assert.notEqual(s.showKey, oldShowKey);
   assert.equal((await login(BB, 'pw-b')).status, 401, 'old password does not work');

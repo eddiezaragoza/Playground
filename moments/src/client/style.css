@@ -141,6 +141,7 @@ select:focus, input[type=number]:focus { outline: none; border-color: var(--acce
 .note-line:empty { display: none; }
 .note-line.ok { color: var(--ok); font-weight: 600; }
 .narrow-form { max-width: 460px; margin-bottom: 0; }
+.check-hint { margin: -8px 0 14px 32px; }
 .downloads { margin-top: 14px; }
 .downloads > .hint:first-child { margin-top: 0; }
 .tile .badge { justify-self: start; margin-top: 4px; font-size: .72rem; font-weight: 700; color: var(--bad);
@@ -212,6 +213,16 @@ select:focus, input[type=number]:focus { outline: none; border-color: var(--acce
   background: rgb(255 255 255 / 95%); color: #1d1722; border-radius: 12px; box-shadow: 0 3px 12px rgb(0 0 0 / 30%); }
 .qr-corner img { width: clamp(80px, 7vw, 120px); height: auto; display: block; }
 .qr-corner span { font: 600 clamp(.72rem, .8vw, .9rem)/1.2 var(--sans); color: #2b2433; white-space: nowrap; }
+/* Phones (guests watching from the guest page): caption across the bottom, start box fits 390 px. */
+@media (max-width: 600px), (orientation: portrait) and (max-width: 900px) {
+  .caption { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; padding: 10px 14px; }
+  .caption .who { font-size: 1rem; }
+  .caption .note { font-size: .92rem; }
+  .start-box h2 { font-size: 1.5rem; }
+  .title-card { padding: 24px 16px; }
+  .title-card .cover.big { width: 180px; height: 180px; }
+  .title-card .cover.big.initial { font-size: 5rem; }
+}
 .start-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(10 7 13 / 92%); padding: 16px; z-index: 5; }
 .start-box { max-width: 560px; text-align: center; }
 .start-box h2 { font-size: 2rem; }
