@@ -45,7 +45,7 @@ Slugs: lowercase letters, digits and hyphens, 3–40 characters. Reserved: `owne
    (best effort; the owner page can ask each event to recount).
 3. **`src/event.js` – `EventStore` Durable Object (one per event, `idFromName(slug)`).** Based on
    `remember/src/memorial.js`: settings, photos table, 1 MB chunk table. Adds: per-photo `original` blob
-   (chunked), `original_state` (`ok` / `missing` / `not_kept_location`), original MIME type and file name,
+   (chunked), `original_state` (`ok` / `missing`), original MIME type and file name,
    password hash, key versions.
 4. **`src/presets.js` – event types, color schemes, slideshow style names.** Single source of truth used by
    worker (server-rendered pages) and client.
@@ -102,7 +102,7 @@ for button text on the accent color; checked by a test.
 1. **Slideshow copy** – JPEG, longest side ≤ 2560 px, redrawn on the phone (as Remember does; this also
    handles HEIC display and orientation and has no metadata).
 2. **Preview** – JPEG ≤ 480 px.
-3. **Original** – the exact file the guest picked, with GPS location blanked (see below). Up to 30 MB.
+3. **Original** – the exact file the guest picked, with GPS location blanked when possible (see below). Up to 30 MB.
    Accepted: JPEG, HEIC/HEIF, PNG, WebP. Videos are skipped with a note, as today.
 
 **Upload order:** request 1 sends the slideshow copy + preview (photo appears on the TV). Request 2 sends
@@ -123,11 +123,9 @@ place, so nothing else in the file moves or changes:
   `iloc` boxes inside `meta`; PNG `eXIf` chunk (PNG CRC recomputed for that chunk); WebP `EXIF` chunk.
 - **XMP** – if an XMP packet contains `exif:GPS*` or `GPSLatitude`/`GPSLongitude` attributes or elements,
   replace their values with spaces of the same length.
-- **Fail closed:** if a file has a metadata block the parser cannot fully walk, or GPS tags are still
-  present when re-read after blanking, the original is **not uploaded**; the photo keeps its slideshow copy
-  with `original_state = not_kept_location` and the admin page says "Original not kept: location couldn't be
-  removed". Files with no EXIF/XMP are uploaded as-is.
-- The server re-runs the same check on the finished original and refuses it if GPS remains.
+- **Best effort (decided 2026-11-17):** if `removeGps` throws for a file, the original is uploaded unchanged
+  (location may remain). The server does not re-check originals for GPS. No photo loses its original because of
+  location handling. `original_state` values: `ok` / `missing`.
 
 ## Limits
 
@@ -143,7 +141,7 @@ place, so nothing else in the file moves or changes:
   browser as stored (uncompressed) zip parts of up to ~400 MB, downloaded one after another, fetching one
   photo at a time so memory stays low.
 - **"Download small copies"** – slideshow copies only, one zip.
-- A line above the buttons: "Photos are full size. Location has been removed."
+- A line above the buttons: "Photos are full size."
 
 ## Owner page
 
