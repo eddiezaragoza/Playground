@@ -162,7 +162,17 @@ function renderEvents() {
       return btn;
     };
     link('Open admin', `${e.url}/admin`);
-    button('Guest link', (btn) => copyText(e.url, btn));
+    button('Guest link', async (btn) => {
+      if (await copyText(e.url, btn)) return;
+      btn.textContent = 'Guest link';
+      // Clipboard blocked: show the link in the row panel, selected, ready to copy by hand.
+      const d = box('<p>Copy the guest link:</p><p class="mono"></p><div class="row"><button type="button" class="button small secondary">Close</button></div>');
+      const code = d.querySelector('.mono');
+      code.textContent = e.url;
+      d.querySelector('button').addEventListener('click', () => closePanel(panelRow));
+      openPanel(panelRow, panel, d);
+      selectText(code);
+    });
     link('QR cards', `${e.url}/card`);
     button('New family password', () => openPanel(panelRow, panel, passwordPanel(e, panelRow)));
     button('Delete', () => openPanel(panelRow, panel, deletePanel(e, panelRow)), 'danger');

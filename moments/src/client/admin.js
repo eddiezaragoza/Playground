@@ -193,7 +193,9 @@ $('new-show-yes').addEventListener('click', async (e) => {
     $('open-show').href = `${BASE}/show#${r.showKey}`;
     $('new-show-box').hidden = true;
     msg.className = 'note-line ok';
-    msg.textContent = 'New slideshow link made. The old one no longer works: copy this one for the screen.';
+    msg.textContent = state.settings.guestShow
+      ? "New slideshow link made: copy this one for the screen. Guests can still watch from the upload page while 'Guests can watch the slideshow' is ticked. Untick it to make the slideshow private again."
+      : 'New slideshow link made. The old one no longer works: copy this one for the screen.';
   } catch (err) {
     msg.className = 'note-line error';
     msg.textContent = err.message;
@@ -397,7 +399,8 @@ for (const b of document.querySelectorAll('.tabs button')) {
 // ---------- download everything as .zip files ----------
 // Photos are already compressed, so the zip just stores them (no extra squeezing): fast, and no library needed.
 // Big albums are split into parts so a phone or older laptop doesn't run out of memory.
-const PART_BYTES = 400 * 1048576;
+const PART_BYTES = 400 * 1048576; // small copies
+const FULL_PART_BYTES = 150 * 1048576; // full-size album: smaller parts so phones and older laptops keep up
 const CRC = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 
@@ -435,7 +438,12 @@ function makeZip(files) { // files: [{ name, data: Uint8Array, date: Date }]
 
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/heic': 'heic' };
 const safeName = (s) => (s || 'someone').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '-').slice(0, 30) || 'someone';
-const csvCell = (s) => `"${String(s).replace(/"/g, '""')}"`;
+// A cell starting with = + - @ (or tab / CR) could run as a formula in Excel or Sheets: prefix a ' so it stays text.
+const csvCell = (s) => {
+  let v = String(s ?? '');
+  if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`;
+  return `"${v.replace(/"/g, '""')}"`;
+};
 
 function saveBlob(blob, name) {
   const a = document.createElement('a');
@@ -466,13 +474,16 @@ async function download(full) {
   let batch = [];
   let batchBytes = 0;
   let part = 1;
+  let skipped = 0;
+  const partBytes = full ? FULL_PART_BYTES : PART_BYTES;
   const flush = (last) => {
     if (!batch.length) return;
     if (last) batch.push({ name: 'memories.csv', data: new TextEncoder().encode('\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n')), date: new Date() });
     const multi = !(last && part === 1);
-    saveBlob(makeZip(batch), multi ? `${name}-part-${part}.zip` : `${name}.zip`);
+    const zip = makeZip(batch);
+    batch = []; // the Blob has the bytes now: let the photo arrays go
+    saveBlob(zip, multi ? `${name}-part-${part}.zip` : `${name}.zip`);
     part++;
-    batch = [];
     batchBytes = 0;
   };
   try {
@@ -482,17 +493,18 @@ async function download(full) {
       let got = full && p.orig_state === 'ok' ? await getPhoto(`/o/${p.id}`) : null;
       const isFull = !!got;
       if (!got) got = await getPhoto(`/p/${p.id}`);
-      if (!got) continue;
+      if (!got) { skipped++; continue; }
       const when = new Date(p.ts);
       const suffix = full && !isFull ? '-slideshow-copy' : '';
       const file = `${String(i + 1).padStart(4, '0')}-${safeName(p.name)}${suffix}.${EXT[got.type] || 'jpg'}`;
       rows.push([file, p.name, p.note, when.toLocaleString(), p.status, isFull ? 'yes' : 'no']);
-      if (batchBytes + got.data.length > PART_BYTES) flush(false);
+      if (batchBytes + got.data.length > partBytes) flush(false);
       batch.push({ name: file, data: got.data, date: when });
       batchBytes += got.data.length;
     }
     flush(true);
-    status.textContent = part > 2 ? `Done. Saved in ${part - 1} parts (the last one also has memories.csv with everyone's notes).` : "Done. The zip also has memories.csv with everyone's notes.";
+    const saved = part > 2 ? `Done. Saved in ${part - 1} parts (the last one also has memories.csv with everyone's notes).` : "Done. The zip also has memories.csv with everyone's notes.";
+    status.textContent = skipped ? `Done. ${skipped} photo${skipped === 1 ? '' : 's'} couldn't be downloaded – try again.${part > 1 ? ` ${saved.slice(6)}` : ''}` : saved;
   } catch (err) {
     status.textContent = `Download stopped: ${err.message}`;
   } finally {
