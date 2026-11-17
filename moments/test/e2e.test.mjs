@@ -70,7 +70,7 @@ test('pages render and unknown paths 404', async () => {
     assert.equal(r.status, 200, p);
     assert.match(r.headers.get('content-security-policy'), /script-src 'self'/);
   }
-  for (const a of ['guest.js', 'show.js', 'admin.js', 'shared.js', 'style.css', 'presets.js', 'exif-gps.js']) {
+  for (const a of ['guest.js', 'show.js', 'show-styles.js', 'admin.js', 'shared.js', 'style.css', 'presets.js', 'exif-gps.js']) {
     assert.equal((await fetch(`${B}/a/${a}`)).status, 200, a);
   }
   assert.equal((await fetch(`${ORIGIN}/e/${SA}x`)).status, 404);

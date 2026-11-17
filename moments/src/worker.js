@@ -10,6 +10,7 @@ import GUEST_HTML from './client/guest.html';
 import GUEST_JS from './client/guest.js';
 import SHOW_HTML from './client/show.html';
 import SHOW_JS from './client/show.js';
+import SHOW_STYLES_JS from './client/show-styles.js';
 import ADMIN_HTML from './client/admin.html';
 import ADMIN_JS from './client/admin.js';
 import CARD_HTML from './client/card.html';
@@ -98,7 +99,7 @@ const asset = (body, type) => respond(body, 200, `${type}; charset=utf-8`, { 'Ca
 const ASSETS = {
   'style.css': [STYLE_CSS, 'text/css'], 'shared.js': [SHARED_JS, 'text/javascript'], 'presets.js': [PRESETS_JS, 'text/javascript'],
 };
-const EVENT_ASSETS = { ...ASSETS, 'guest.js': [GUEST_JS, 'text/javascript'], 'show.js': [SHOW_JS, 'text/javascript'],
+const EVENT_ASSETS = { ...ASSETS, 'guest.js': [GUEST_JS, 'text/javascript'], 'show.js': [SHOW_JS, 'text/javascript'], 'show-styles.js': [SHOW_STYLES_JS, 'text/javascript'],
   'admin.js': [ADMIN_JS, 'text/javascript'], 'exif-gps.js': [EXIF_JS, 'text/javascript'] };
 const OWNER_ASSETS = { ...ASSETS, 'owner.js': [OWNER_JS, 'text/javascript'] };
 
