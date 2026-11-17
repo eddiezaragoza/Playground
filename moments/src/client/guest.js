@@ -20,6 +20,10 @@ const ORIG_SKIP = new Set(['image/gif']); // the album keeps jpeg/png/webp/heic 
 const awake = keepAwake();
 let queue = []; // { file, li, state: 'waiting'|'sending'|'done'|'failed', name, note }
 let running = false;
+// Photos whose slideshow copy is in but whose full-size original gave up (offline, phone locked). The server
+// takes the rest for 2 hours, so each waits here and is tried again when the page is visible and online.
+const pendingOriginals = new Set(); // items, each with .origId
+let resuming = false;
 
 function onPick(e) {
   const files = [...e.target.files].filter((f) => !f.type || f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
@@ -86,9 +90,9 @@ class Refused extends Error {
 
 // Runs `request` (returns a fetch promise) up to 5 times through bad Wi-Fi. Server errors (500, 502, 503) and
 // dropped connections are retried; a refusal (any other non-2xx, or 507) throws Refused at once. `alreadyDone`
-// lists statuses that, on a retry, mean the earlier try did land and only its answer was lost.
+// lists statuses that, on a retry (or on any try with firstTryToo), mean the work is already on the server.
 // Returns the parsed JSON body.
-async function withRetry(request, { onTry, alreadyDone = [] } = {}) {
+async function withRetry(request, { onTry, alreadyDone = [], firstTryToo = false } = {}) {
   let lastErr = 'Could not send. Check your connection and tap "Try again".';
   for (let attempt = 0; attempt < 5; attempt++) {
     onTry?.(attempt);
@@ -97,7 +101,7 @@ async function withRetry(request, { onTry, alreadyDone = [] } = {}) {
     if (res) {
       const data = await res.json().catch(() => ({}));
       if (res.ok) return data;
-      if (attempt > 0 && alreadyDone.includes(res.status)) return { ok: true, landedEarlier: true };
+      if ((attempt > 0 || firstTryToo) && alreadyDone.includes(res.status)) return { ok: true, landedEarlier: true };
       if (res.status < 500 || res.status === 507) throw new Refused(res.status, data.error || 'This photo could not be shared.');
       if (data.error) lastErr = data.error;
     }
@@ -148,11 +152,52 @@ async function send(item) {
   }
   setState(item, 'done', 'Shared ✓');
   if (!id) return;
+  item.origId = id;
+  await tryOriginal(item);
+}
+
+// One go at an item's original. Lost connection: it waits in pendingOriginals for the next chance. A refusal
+// (too big, too late, album full, damaged twice): the album just won't have this one at full size.
+// Either way the slideshow copy is in, so the item stays "Shared ✓".
+async function tryOriginal(item) {
   try {
-    if (await sendOriginal(item, id)) setLabel(item, 'Shared ✓ (full size too)');
-    else setLabel(item, 'Shared ✓');
-  } catch {
-    setLabel(item, 'Shared ✓'); // the slideshow copy is in; the album just won't have this one at full size
+    const kept = await sendOriginal(item, item.origId);
+    pendingOriginals.delete(item);
+    setLabel(item, kept ? 'Shared ✓ (full size too)' : 'Shared ✓');
+  } catch (e) {
+    if (e instanceof Refused) {
+      pendingOriginals.delete(item);
+      setLabel(item, 'Shared ✓');
+    } else {
+      pendingOriginals.add(item);
+      setLabel(item, 'Shared ✓ · full size will finish when the connection is back');
+    }
+  }
+}
+
+// Tries every waiting original once more, one at a time (only one 30 MB file in memory), then updates the page.
+async function resumeOriginals() {
+  if (resuming || running || !pendingOriginals.size) return;
+  if (document.visibilityState !== 'visible' || navigator.onLine === false) return;
+  resuming = true;
+  holdPage();
+  try {
+    for (const item of [...pendingOriginals]) await tryOriginal(item);
+  } finally {
+    resuming = false;
+    holdPage();
+    finish();
+  }
+}
+
+// Keeps the screen on and asks "are you sure?" on leaving while uploads or waiting originals remain.
+function holdPage() {
+  if (running || resuming || pendingOriginals.size) {
+    awake.on();
+    window.onbeforeunload = () => true;
+  } else {
+    awake.off();
+    window.onbeforeunload = null;
   }
 }
 
@@ -169,19 +214,21 @@ async function sendOriginal(item, id) {
     try {
       for (let part = 0, off = 0; off < bytes.length; part++, off += PART) {
         const body = bytes.subarray(off, off + PART);
-        // 409 on a retry = this part landed before the connection dropped; carry on with the next one.
+        // Parts go in order, so a 409 here means the server already has this part (an earlier try landed
+        // before its answer was lost, or this is a resume) or the whole photo. Carry on; the size and SHA-256
+        // check at finish decides whether what the server holds is right.
         await withRetry(() => fetch(`${BASE}/api/original/${id}/part/${part}`, { method: 'POST', body, credentials: 'same-origin' }),
-          { alreadyDone: [409] });
+          { alreadyDone: [409], firstTryToo: true });
       }
-      // 409 on a retry = "already complete": the finish landed before its answer was lost.
+      // 409 = "already complete": an earlier finish landed before its answer was lost.
       await withRetry(() => fetch(`${BASE}/api/original/${id}/finish`, {
         method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ size: bytes.length, sha256, type: item.file.type || '' }),
-      }), { alreadyDone: [409] });
+      }), { alreadyDone: [409], firstTryToo: true });
       return true;
     } catch (e) {
-      // Only a failed check (400: damaged or incomplete) is worth one fresh start; too big, too late or
-      // album full won't change.
+      // Only a failed check (400: damaged or incomplete) is worth one fresh start: the server dropped the
+      // parts, so part 0 starts clean. Too big, too late or album full won't change.
       if (round >= 1 || !(e instanceof Refused) || e.status !== 400) throw e;
     }
   }
@@ -199,8 +246,7 @@ function showThumb(item, blob) {
 async function run() {
   if (running) return;
   running = true;
-  awake.on();
-  window.onbeforeunload = () => true; // "are you sure?" if they try to leave mid-upload
+  holdPage(); // screen on, and "are you sure?" if they try to leave mid-upload
   const worker = async () => {
     for (;;) {
       const next = queue.find((q) => q.state === 'waiting');
@@ -213,9 +259,9 @@ async function run() {
   updateBar();
   await Promise.all([worker(), worker()]);
   running = false;
-  awake.off();
-  window.onbeforeunload = null;
+  holdPage();
   finish();
+  resumeOriginals(); // anything that gave up during the run gets one more go if we're online now
 }
 
 function finish() {
@@ -228,6 +274,10 @@ function finish() {
     $('status-title').textContent = done ? `${done} shared, ${failed} didn't go through` : "Your photos didn't go through";
     $('status-text').textContent = retryable ? 'You can try those again below.' : 'See the notes next to each photo.';
   }
+  if (pendingOriginals.size) {
+    const n = pendingOriginals.size;
+    $('status-text').textContent += ` ${n} full-size photo${n > 1 ? 's' : ''} will finish sending when the connection is back. Please keep this page open.`;
+  }
   $('retry').hidden = retryable === 0;
   $('done-actions').hidden = false;
 }
@@ -237,5 +287,7 @@ $('retry').addEventListener('click', () => {
   $('done-actions').hidden = true;
   run();
 });
+document.addEventListener('visibilitychange', resumeOriginals);
+window.addEventListener('online', resumeOriginals);
 $('pick').addEventListener('change', onPick);
 $('snap').addEventListener('change', onPick);
