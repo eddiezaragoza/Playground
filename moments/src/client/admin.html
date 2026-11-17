@@ -50,7 +50,16 @@
           <div class="row">
             <a class="button small" id="open-show" target="_blank" rel="noopener">Open slideshow</a>
             <button type="button" class="button small secondary" id="copy-show">Copy slideshow link</button>
+            <button type="button" class="button small secondary" id="new-show">Make a new slideshow link</button>
           </div>
+          <div class="confirm-box" id="new-show-box" hidden>
+            <p>The old link will stop working. Whoever runs the screen will need the new one.</p>
+            <div class="row">
+              <button type="button" class="button small" id="new-show-yes">Make a new link</button>
+              <button type="button" class="button small secondary" id="new-show-no">Cancel</button>
+            </div>
+          </div>
+          <p class="note-line" id="show-msg" role="status"></p>
         </div>
       </div>
     </section>
@@ -59,10 +68,26 @@
       <h2>Page details</h2>
       <form id="settings-form" class="settings">
         <label class="field"><span>Name</span><input id="s-name" maxlength="60" required></label>
-        <label class="field"><span>Line under the name</span><input id="s-subtitle" maxlength="120" placeholder="1958 – 2026 · Celebration of Life"></label>
-        <label class="field"><span>Message to guests</span><textarea id="s-intro" maxlength="600" rows="3"></textarea></label>
+        <label class="field"><span>Kind of event</span><select id="s-type"></select></label>
+        <div class="field">
+          <label for="s-scheme"><span>Colors</span></label>
+          <select id="s-scheme"></select>
+          <div class="swatches" id="s-swatches" role="group" aria-label="Colors"></div>
+        </div>
+        <label class="field"><span>Slideshow style</span><select id="s-style"></select></label>
+        <label class="field"><span>Line under the name</span><input id="s-subtitle" maxlength="120" data-wording="subtitle"></label>
+        <label class="field"><span>Message to guests</span><textarea id="s-intro" maxlength="600" rows="3" data-wording="intro"></textarea></label>
+        <details class="wording" id="s-wording">
+          <summary>Wording</summary>
+          <p class="hint">Leave a box empty to use the wording for this kind of event (shown in grey).</p>
+          <label class="field"><span>Small line above the name</span><input id="s-kicker" maxlength="200" data-wording="kicker"></label>
+          <label class="field"><span>Slideshow title card line</span><input id="s-titleKicker" maxlength="200" data-wording="titleKicker"></label>
+          <label class="field"><span>Ask on the QR cards</span><input id="s-cardAsk" maxlength="200" data-wording="cardAsk"></label>
+          <label class="field"><span>Hint in the guest note box</span><input id="s-notePlaceholder" maxlength="200" data-wording="notePlaceholder"></label>
+        </details>
         <label class="check"><input type="checkbox" id="s-approval"> Check new photos before they appear in the slideshow</label>
         <div class="row"><button class="button small" type="submit">Save</button><span class="saved" id="saved"></span></div>
+        <p class="error" id="settings-error" role="alert"></p>
       </form>
       <div class="cover-edit">
         <div class="cover" id="cover-preview" data-cover="__COVER__" data-initial="__INITIAL__"></div>
@@ -79,6 +104,16 @@
     </section>
 
     <section class="card">
+      <h2>Family password</h2>
+      <form id="password-form" class="settings narrow-form">
+        <label class="field"><span>New family password</span><input id="new-password" type="text" minlength="4" maxlength="200" autocomplete="new-password" required></label>
+        <div class="row"><button class="button small" type="submit">Save password</button><span class="saved" id="pw-saved"></span></div>
+        <p class="hint">Everyone else signed in to this page will need the new password. You stay signed in.</p>
+        <p class="error" id="pw-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card">
       <div class="photos-head">
         <h2>Photos</h2>
         <div class="tabs" role="tablist">
@@ -86,9 +121,15 @@
           <button type="button" data-filter="pending">Waiting for you</button>
           <button type="button" data-filter="hidden">Hidden</button>
         </div>
-        <button type="button" class="button small" id="download">Download all</button>
       </div>
-      <p class="hint" id="download-status"></p>
+      <div class="downloads">
+        <p class="hint" id="download-line">Photos are full size.</p>
+        <div class="row">
+          <button type="button" class="button small" id="download-full">Download full-size album</button>
+          <button type="button" class="button small secondary" id="download-small">Download small copies</button>
+        </div>
+        <p class="hint" id="download-status" role="status"></p>
+      </div>
       <div class="grid" id="grid"></div>
     </section>
   </div>

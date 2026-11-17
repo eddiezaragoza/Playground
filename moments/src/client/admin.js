@@ -1,9 +1,71 @@
-// Family page: sign in, edit the page, set the cover, approve/hide/delete photos, download everything.
+// Family page: sign in, edit the page (kind of event, colors, slideshow style, wording), set the cover,
+// approve/hide/delete photos, change the family password, make a new slideshow link, download everything.
 import { BASE, api, postJson, renderCover, shrink } from './shared.js';
+import { TYPES, SCHEMES, STYLES, WORDING_FIELDS } from './presets.js';
 
 const $ = (id) => document.getElementById(id);
 let state = null;
 let filter = 'all';
+const HOUR = 3600 * 1000;
+const SLUG = BASE.split('/').pop();
+
+// ---------- settings form: choices, live color preview, wording defaults ----------
+const wordingInput = Object.fromEntries(WORDING_FIELDS.map((f) => [f, $(`s-${f}`)]));
+let initialWording = {}; // what each wording box held when the form was last filled from the server
+let dirty = false; // the family changed something and hasn't saved yet: don't overwrite their edits
+
+function addOption(select, value, label) {
+  const o = document.createElement('option');
+  o.value = value;
+  o.textContent = label;
+  select.append(o);
+}
+for (const [id, t] of Object.entries(TYPES)) addOption($('s-type'), id, t.label);
+for (const s of SCHEMES) addOption($('s-scheme'), s.id, s.label);
+for (const s of STYLES) addOption($('s-style'), s.id, s.label);
+for (const s of SCHEMES) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'swatch';
+  b.dataset.scheme = s.id;
+  b.title = s.label;
+  b.setAttribute('aria-label', s.label);
+  b.style.background = `linear-gradient(135deg, ${s.bg} 0 50%, ${s.accent} 50% 100%)`;
+  b.addEventListener('click', () => { $('s-scheme').value = s.id; $('s-scheme').dispatchEvent(new Event('change', { bubbles: true })); });
+  $('s-swatches').append(b);
+}
+
+// Shows the colors right away; they are kept only after Save.
+function applyScheme(id) {
+  document.documentElement.dataset.scheme = id;
+  document.body.dataset.scheme = id;
+  for (const b of document.querySelectorAll('.swatch')) b.classList.toggle('on', b.dataset.scheme === id);
+}
+
+// The grey text in each wording box is what guests see when the box is empty: this kind of event's default.
+function updatePlaceholders() {
+  const t = TYPES[$('s-type').value] || TYPES.custom;
+  const name = $('s-name').value.trim() || (state && state.settings.name) || '';
+  for (const f of WORDING_FIELDS) {
+    const def = String(t[f] || '').replaceAll('{name}', () => name);
+    wordingInput[f].placeholder = def || 'None for this kind of event';
+  }
+}
+
+function fillForm(settings) {
+  $('s-name').value = settings.name;
+  $('s-approval').checked = settings.approval;
+  $('s-type').value = settings.type in TYPES ? settings.type : 'custom';
+  $('s-scheme').value = settings.scheme;
+  $('s-style').value = settings.style;
+  const o = settings.overrides || {};
+  for (const f of WORDING_FIELDS) wordingInput[f].value = o[f] ?? '';
+  initialWording = Object.fromEntries(WORDING_FIELDS.map((f) => [f, wordingInput[f].value]));
+  if (['kicker', 'titleKicker', 'cardAsk', 'notePlaceholder'].some((f) => o[f])) $('s-wording').open = true;
+  applyScheme(settings.scheme);
+  updatePlaceholders();
+  dirty = false;
+}
 
 async function refresh() {
   try {
@@ -32,12 +94,12 @@ function render() {
   }
   $('guest-url').textContent = guestUrl;
   $('open-show').href = `${BASE}/show#${showKey}`;
-  if (document.activeElement?.closest('#settings-form') == null) {
-    $('s-name').value = settings.name;
-    $('s-subtitle').value = settings.subtitle;
-    $('s-intro').value = settings.intro;
-    $('s-approval').checked = settings.approval;
-  }
+  document.querySelector('.admin-head h1').textContent = settings.name;
+  if (!dirty && document.activeElement?.closest('#settings-form') == null) fillForm(settings);
+  const missing = stats.originalsMissing || 0;
+  $('download-line').textContent = missing
+    ? `Photos are full size. ${missing === 1 ? '1 photo has' : `${missing} photos have`} no full-size copy, so the slideshow copy is used for ${missing === 1 ? 'it' : 'them'}.`
+    : 'Photos are full size.';
   const cp = $('cover-preview');
   cp.dataset.cover = settings.coverVersion ? `${BASE}/cover?v=${settings.coverVersion}` : '';
   renderCover(cp);
@@ -64,6 +126,13 @@ function renderGrid() {
     fig.querySelector('b').textContent = p.name || 'Someone';
     fig.querySelector('.when').textContent = new Date(p.ts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
     fig.querySelector('.note').textContent = p.note;
+    if ((p.orig_state === 'none' || p.orig_state === 'uploading') && Date.now() - p.ts > HOUR) {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'Full size missing';
+      badge.title = 'The full-size photo never arrived. The slideshow copy is still here and goes in the album.';
+      fig.querySelector('figcaption').append(badge);
+    }
     const actions = fig.querySelector('.actions');
     const add = (label, fn, cls = '') => {
       const b = document.createElement('button');
@@ -109,19 +178,69 @@ async function copy(text, btn) {
 $('copy-guest').addEventListener('click', (e) => copy(state.guestUrl, e.target));
 $('copy-show').addEventListener('click', (e) => copy(`${location.origin}${BASE}/show#${state.showKey}`, e.target));
 
+// ---------- new slideshow link ----------
+$('new-show').addEventListener('click', () => { $('new-show-box').hidden = false; $('show-msg').textContent = ''; });
+$('new-show-no').addEventListener('click', () => { $('new-show-box').hidden = true; });
+$('new-show-yes').addEventListener('click', async (e) => {
+  const btn = e.target;
+  const msg = $('show-msg');
+  btn.disabled = true;
+  try {
+    const r = await postJson('/api/show-link', {});
+    state.showKey = r.showKey;
+    $('open-show').href = `${BASE}/show#${r.showKey}`;
+    $('new-show-box').hidden = true;
+    msg.className = 'note-line ok';
+    msg.textContent = 'New slideshow link made. The old one no longer works: copy this one for the screen.';
+  } catch (err) {
+    msg.className = 'note-line error';
+    msg.textContent = err.message;
+  } finally { btn.disabled = false; }
+});
+
 // ---------- settings ----------
+$('settings-form').addEventListener('input', (e) => {
+  dirty = true;
+  if (e.target.id === 's-name') updatePlaceholders();
+});
+$('settings-form').addEventListener('change', (e) => {
+  dirty = true;
+  if (e.target.id === 's-type') updatePlaceholders();
+  if (e.target.id === 's-scheme') applyScheme(e.target.value);
+});
 $('settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  $('settings-error').textContent = '';
+  const body = {
+    name: $('s-name').value, approval: $('s-approval').checked,
+    type: $('s-type').value, scheme: $('s-scheme').value, style: $('s-style').value,
+  };
+  // Only wording the family edited is sent. Untouched boxes keep following the event type and the name;
+  // a box emptied on purpose sends '' (back to the default).
+  for (const f of WORDING_FIELDS) if (wordingInput[f].value !== initialWording[f]) body[f] = wordingInput[f].value;
   try {
-    const r = await postJson('/api/settings', {
-      name: $('s-name').value, subtitle: $('s-subtitle').value, intro: $('s-intro').value, approval: $('s-approval').checked,
-    });
+    const r = await postJson('/api/settings', body);
     state.settings = r.settings;
+    fillForm(r.settings);
     $('saved').textContent = 'Saved ✓';
     setTimeout(() => { $('saved').textContent = ''; }, 2000);
     document.activeElement?.blur();
     refresh();
-  } catch (err) { alert(err.message); }
+  } catch (err) { $('settings-error').textContent = err.message; }
+});
+
+// ---------- family password ----------
+$('password-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('pw-error').textContent = '';
+  $('pw-saved').textContent = '';
+  const pw = $('new-password').value;
+  if (pw.trim().length < 4) { $('pw-error').textContent = 'The family password needs at least 4 characters.'; return; }
+  try {
+    await postJson('/api/password', { password: pw });
+    $('new-password').value = '';
+    $('pw-saved').textContent = 'Saved ✓ Share the new password with the family.';
+  } catch (err) { $('pw-error').textContent = err.message; }
 });
 
 $('cover-file').addEventListener('change', async (e) => {
@@ -187,7 +306,7 @@ function makeZip(files) { // files: [{ name, data: Uint8Array, date: Date }]
   return new Blob([...parts, ...central, end], { type: 'application/zip' });
 }
 
-const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/heic': 'heic' };
 const safeName = (s) => (s || 'someone').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '-').slice(0, 30) || 'someone';
 const csvCell = (s) => `"${String(s).replace(/"/g, '""')}"`;
 
@@ -201,22 +320,30 @@ function saveBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 
-$('download').addEventListener('click', async (e) => {
-  const btn = e.target;
-  const list = [...state.photos].sort((a, b) => a.ts - b.ts); // oldest first, numbered in the order they were shared
-  if (!list.length) return alert('No photos yet.');
-  btn.disabled = true;
+const getPhoto = async (path) => {
+  const res = await fetch(`${BASE}${path}`, { credentials: 'same-origin' });
+  if (!res.ok) return null;
+  return { type: (res.headers.get('Content-Type') || 'image/jpeg').split(';')[0].trim(), data: new Uint8Array(await res.arrayBuffer()) };
+};
+
+// full: the full-size original where there is one (else the slideshow copy, named "-slideshow-copy");
+// otherwise only the slideshow copies (smaller and quicker).
+async function download(full) {
   const status = $('download-status');
-  const slug = BASE.slice(1);
-  const rows = [['File', 'Shared by', 'Note', 'Shared at', 'Status']];
+  const list = [...state.photos].sort((a, b) => a.ts - b.ts); // oldest first, numbered in the order they were shared
+  if (!list.length) { status.textContent = 'No photos yet.'; return; }
+  const buttons = [$('download-full'), $('download-small')];
+  for (const b of buttons) b.disabled = true;
+  const name = full ? `${SLUG}-photos` : `${SLUG}-small-copies`;
+  const rows = [['File', 'Shared by', 'Note', 'Shared at', 'Status', 'Full size']];
   let batch = [];
   let batchBytes = 0;
   let part = 1;
   const flush = (last) => {
     if (!batch.length) return;
-    if (last) batch.push({ name: 'memories.csv', data: new TextEncoder().encode('﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n')), date: new Date() });
+    if (last) batch.push({ name: 'memories.csv', data: new TextEncoder().encode('\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n')), date: new Date() });
     const multi = !(last && part === 1);
-    saveBlob(makeZip(batch), multi ? `${slug}-photos-part-${part}.zip` : `${slug}-photos.zip`);
+    saveBlob(makeZip(batch), multi ? `${name}-part-${part}.zip` : `${name}.zip`);
     part++;
     batch = [];
     batchBytes = 0;
@@ -225,24 +352,27 @@ $('download').addEventListener('click', async (e) => {
     for (let i = 0; i < list.length; i++) {
       const p = list[i];
       status.textContent = `Getting photo ${i + 1} of ${list.length}…`;
-      const res = await fetch(`${BASE}/p/${p.id}`, { credentials: 'same-origin' });
-      if (!res.ok) continue;
-      const type = res.headers.get('Content-Type') || 'image/jpeg';
-      const data = new Uint8Array(await res.arrayBuffer());
+      let got = full && p.orig_state === 'ok' ? await getPhoto(`/o/${p.id}`) : null;
+      const isFull = !!got;
+      if (!got) got = await getPhoto(`/p/${p.id}`);
+      if (!got) continue;
       const when = new Date(p.ts);
-      const file = `${String(i + 1).padStart(4, '0')}-${safeName(p.name)}.${EXT[type] || 'jpg'}`;
-      rows.push([file, p.name, p.note, when.toLocaleString(), p.status]);
-      if (batchBytes + data.length > PART_BYTES) flush(false);
-      batch.push({ name: file, data, date: when });
-      batchBytes += data.length;
+      const suffix = full && !isFull ? '-slideshow-copy' : '';
+      const file = `${String(i + 1).padStart(4, '0')}-${safeName(p.name)}${suffix}.${EXT[got.type] || 'jpg'}`;
+      rows.push([file, p.name, p.note, when.toLocaleString(), p.status, isFull ? 'yes' : 'no']);
+      if (batchBytes + got.data.length > PART_BYTES) flush(false);
+      batch.push({ name: file, data: got.data, date: when });
+      batchBytes += got.data.length;
     }
     flush(true);
     status.textContent = part > 2 ? `Done. Saved in ${part - 1} parts (the last one also has memories.csv with everyone's notes).` : "Done. The zip also has memories.csv with everyone's notes.";
   } catch (err) {
     status.textContent = `Download stopped: ${err.message}`;
   } finally {
-    btn.disabled = false;
+    for (const b of buttons) b.disabled = false;
   }
-});
+}
+$('download-full').addEventListener('click', () => download(true));
+$('download-small').addEventListener('click', () => download(false));
 
 refresh();
