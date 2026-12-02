@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T16:22:14.433Z",
+  "generatedAt": "2026-12-02T14:00:24.636Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,7 +11,7 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-02T14:00:24.636Z",
       "lastLiveAt": "2026-12-01T16:22:14.433Z",
       "history": [
         {
@@ -189,7 +189,8 @@
           "startedAt": "2026-10-10T03:15:48.158Z",
           "lastSeenLiveAt": "2026-10-13T20:31:22.791Z"
         }
-      ]
+      ],
+      "lastError": "fetch failed"
     },
     "vatican-news": {
       "current": {
@@ -201,7 +202,7 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-02T14:00:24.636Z",
       "lastLiveAt": "2026-12-01T16:22:14.433Z",
       "history": [
         {
@@ -309,21 +310,23 @@
           "startedAt": "2026-10-10T03:15:48.158Z",
           "lastSeenLiveAt": "2026-10-14T13:59:32.376Z"
         }
-      ]
+      ],
+      "lastError": "fetch failed"
     },
     "fatima": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-02T14:00:24.636Z",
       "lastLiveAt": null,
-      "history": []
+      "history": [],
+      "lastError": "fetch failed"
     },
     "ewtn": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-02T14:00:24.636Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -354,13 +357,14 @@
           "startedAt": "2026-10-13T20:31:22.791Z",
           "lastSeenLiveAt": "2026-10-13T20:31:22.791Z"
         }
-      ]
+      ],
+      "lastError": "fetch failed"
     },
     "ewtn-espanol": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-02T14:00:24.636Z",
       "lastLiveAt": "2026-11-24T22:54:27.078Z",
       "history": [
         {
@@ -545,7 +549,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-02T14:00:24.636Z",
       "lastLiveAt": "2026-10-16T18:59:08.268Z",
       "history": [
         {
