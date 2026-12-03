@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T14:00:24.636Z",
+  "generatedAt": "2026-12-03T16:29:02.723Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-02T14:00:24.636Z",
-      "lastLiveAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-03T16:29:02.723Z",
+      "lastLiveAt": "2026-12-03T16:29:02.723Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-11-28T08:28:52.941Z",
-          "lastSeenLiveAt": "2026-12-01T16:22:14.433Z"
+          "lastSeenLiveAt": "2026-12-03T16:29:02.723Z"
         },
         {
           "videoId": "qzhT_QPoEhA",
@@ -189,22 +189,28 @@
           "startedAt": "2026-10-10T03:15:48.158Z",
           "lastSeenLiveAt": "2026-10-13T20:31:22.791Z"
         }
-      ],
-      "lastError": "fetch failed"
+      ]
     },
     "vatican-news": {
       "current": {
         "state": "live",
-        "videoId": "03pYP2Nmreo",
+        "videoId": "r6_6NNEwFgg",
         "title": "Vatican Media Live",
-        "url": "https://www.youtube.com/watch?v=03pYP2Nmreo",
-        "thumbnail": "https://i.ytimg.com/vi/03pYP2Nmreo/hqdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
+        "thumbnail": "https://i.ytimg.com/vi/r6_6NNEwFgg/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-02T14:00:24.636Z",
-      "lastLiveAt": "2026-12-01T16:22:14.433Z",
+      "checkedAt": "2026-12-03T16:29:02.723Z",
+      "lastLiveAt": "2026-12-03T16:29:02.723Z",
       "history": [
+        {
+          "videoId": "r6_6NNEwFgg",
+          "title": "Vatican Media Live",
+          "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
+          "startedAt": "2026-12-03T16:29:02.723Z",
+          "lastSeenLiveAt": "2026-12-03T16:29:02.723Z"
+        },
         {
           "videoId": "03pYP2Nmreo",
           "title": "Vatican Media Live",
@@ -310,23 +316,21 @@
           "startedAt": "2026-10-10T03:15:48.158Z",
           "lastSeenLiveAt": "2026-10-14T13:59:32.376Z"
         }
-      ],
-      "lastError": "fetch failed"
+      ]
     },
     "fatima": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-02T14:00:24.636Z",
+      "checkedAt": "2026-12-03T16:29:02.723Z",
       "lastLiveAt": null,
-      "history": [],
-      "lastError": "fetch failed"
+      "history": []
     },
     "ewtn": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-02T14:00:24.636Z",
+      "checkedAt": "2026-12-03T16:29:02.723Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -357,14 +361,13 @@
           "startedAt": "2026-10-13T20:31:22.791Z",
           "lastSeenLiveAt": "2026-10-13T20:31:22.791Z"
         }
-      ],
-      "lastError": "fetch failed"
+      ]
     },
     "ewtn-espanol": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-02T14:00:24.636Z",
+      "checkedAt": "2026-12-03T16:29:02.723Z",
       "lastLiveAt": "2026-11-24T22:54:27.078Z",
       "history": [
         {
@@ -542,14 +545,13 @@
           "startedAt": "2026-10-15T21:35:22.512Z",
           "lastSeenLiveAt": "2026-10-15T21:35:22.512Z"
         }
-      ],
-      "lastError": "fetch failed"
+      ]
     },
     "catholictv": {
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-02T14:00:24.636Z",
+      "checkedAt": "2026-12-03T16:29:02.723Z",
       "lastLiveAt": "2026-10-16T18:59:08.268Z",
       "history": [
         {
@@ -559,8 +561,7 @@
           "startedAt": "2026-10-16T18:59:08.268Z",
           "lastSeenLiveAt": "2026-10-16T18:59:08.268Z"
         }
-      ],
-      "lastError": "fetch failed"
+      ]
     }
   }
 }
