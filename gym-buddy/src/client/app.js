@@ -533,14 +533,21 @@
     const kv = (k, v) => [h('dt', {}, k), h('dd', {}, v == null || v === '' ? '—' : String(v))];
     app.replaceChildren(
       banner,
-      h('section', { class: 'card' }, h('h2', {}, 'Workout'), h('div', { class: 'readonly-text' }, s.workout || '—')),
-      h('section', { class: 'card' }, h('h2', {}, 'Anchor lifts'), h('div', { class: 'readonly-text' }, s.anchorLifts || '—')),
+      h('section', { class: 'card' }, h('h2', {}, 'Workout'), workoutBody(s)),
       h('section', { class: 'card' }, h('dl', { class: 'kv' },
         kv('Energy', f.energy), kv('RPE', f.rpe), kv('Duration', f.duration != null ? `${f.duration} min` : null),
         kv('Stretching', f.stretching ? 'Yes' : 'No'), kv('Pain/flags', f.pain))),
       s.coachNote ? h('div', { class: 'card note' }, h('div', { class: 'muted' }, 'Coach note'), s.coachNote) : null,
       footer(s),
     );
+  }
+
+  // Exercises grouped under their Plan JSON block names; flat Workout text when they can't be matched.
+  function workoutBody(s) {
+    if (!s.workoutBlocks || !s.workoutBlocks.length) return h('div', { class: 'readonly-text' }, s.workout || '—');
+    return h('div', { class: 'summary-blocks' }, s.workoutBlocks.map((b) => h('div', { class: 'summary-block' },
+      h('h3', {}, b.name),
+      h('ul', {}, b.lines.map((line) => h('li', {}, line))))));
   }
 
   function footer(s) {

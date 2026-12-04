@@ -6,7 +6,7 @@ import LOGIN_HTML from './client/login.html';
 import APP_JS from './client/app.js';
 import APP_CSS from './client/app.css';
 import {
-  normalizePlan, cleanResults, cleanExtras, buildSummary, cleanFields, richText, plainText, normalizeId, isNotionId,
+  normalizePlan, cleanResults, cleanExtras, buildSummary, groupWorkout, cleanFields, richText, plainText, normalizeId, isNotionId,
   libraryEntry, buildLibraryIndex, findExercise, youtubeSearch,
 } from './lib.js';
 
@@ -166,6 +166,7 @@ function pageToSession(page, readOnly) {
   } else if (!readOnly) {
     out.planError = 'This row has no Plan JSON.';
   }
+  out.workoutBlocks = groupWorkout(out.plan, out.workout); // display only; Anchor Lifts is untouched
   return out;
 }
 

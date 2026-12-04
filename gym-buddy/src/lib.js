@@ -160,6 +160,21 @@ export function buildSummary(plan, results, extras) {
   return { workout: workout.join('\n'), anchorLifts: anchors.join('\n') };
 }
 
+// Display only: split the saved Workout text back into the plan's blocks. buildSummary writes one
+// line per plan exercise, in plan order, so line i belongs to the i-th exercise. If the counts do
+// not match (an older row, a hand edit in Notion, an edited plan), return null and the page shows
+// the flat Workout text instead of guessing.
+export function groupWorkout(plan, workout) {
+  if (!plan || !Array.isArray(plan.blocks) || !workout) return null;
+  const lines = String(workout).split('\n');
+  const total = plan.blocks.reduce((n, b) => n + b.exercises.length, 0);
+  if (!total || lines.length !== total) return null;
+  let i = 0;
+  return plan.blocks
+    .map((b) => ({ name: b.name, lines: b.exercises.map(() => lines[i++]) }))
+    .filter((g) => g.lines.length);
+}
+
 export function richText(text) {
   const out = [];
   for (let i = 0; i < text.length; i += RT_CHUNK) out.push({ type: 'text', text: { content: text.slice(i, i + RT_CHUNK) } });
