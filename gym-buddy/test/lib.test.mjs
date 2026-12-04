@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizePlan, cleanResults, cleanExtras, buildSummary, formatExercise, topSet, richText, cleanFields, isNotionId } from '../src/lib.js';
+import { normalizePlan, cleanResults, cleanExtras, buildSummary, groupWorkout, formatExercise, topSet, richText, cleanFields, isNotionId } from '../src/lib.js';
 
 const PLAN = {"blocks":[{"name":"Superset 1","rest_sec":90,"exercises":[
   {"name":"DB RDL","sets":3,"reps":"10","weight":"30s","anchor":true,"cue":"hips back, flat back"},
@@ -67,4 +67,29 @@ test('field validation', () => {
 test('notion id check', () => {
   assert.ok(isNotionId('3f8144f3-8f3c-81e5-866e-e5eb6f080a63'));
   assert.ok(!isNotionId('../users'));
+});
+
+const PLAN3 = {"blocks":[
+  {"name":"Warm-up","exercises":[{"name":"Band pull-apart","sets":2,"reps":"15"}]},
+  {"name":"Superset A","exercises":[{"name":"DB Floor Press","sets":4,"reps":"12","weight":"50s","anchor":true},{"name":"Row","sets":3,"reps":"10"}]},
+  {"name":"Empty","exercises":[]},
+  {"name":"Cooldown","exercises":[{"name":"Stretch","sets":1,"reps":"60s"}]}]};
+test('summary groups Workout lines under their plan blocks', () => {
+  const plan = normalizePlan(PLAN3);
+  const res = cleanResults(plan, [[[s('15','')]], [[s('12','50s'), s('12','50s'), s('12','50s'), s('12','50s')], []], [], [[s('60s','')]]]);
+  const ex = cleanExtras(plan, [[], [{ rpe: 8 }]]);
+  const sum = buildSummary(plan, res, ex);
+  assert.deepEqual(groupWorkout(plan, sum.workout), [
+    { name: 'Warm-up', lines: ['Band pull-apart 1x15'] },
+    { name: 'Superset A', lines: ['DB Floor Press 4x12 @ 50s (RPE 8)', 'Row (skipped)'] },
+    { name: 'Cooldown', lines: ['Stretch 1x60s'] },
+  ]);
+  // Anchor Lifts is still written exactly as before.
+  assert.equal(sum.anchorLifts, 'DB Floor Press 50s x12 (RPE 8)');
+});
+test('groupWorkout falls back (null) when lines and plan do not line up', () => {
+  const plan = normalizePlan(PLAN3);
+  assert.equal(groupWorkout(plan, 'only one line'), null);
+  assert.equal(groupWorkout(plan, ''), null);
+  assert.equal(groupWorkout(null, 'a\nb'), null);
 });
