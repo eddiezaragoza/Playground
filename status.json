@@ -1,19 +1,26 @@
 {
-  "generatedAt": "2026-12-04T17:47:40.268Z",
+  "generatedAt": "2026-12-05T00:14:36.852Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
         "state": "live",
-        "videoId": "qz8YE61BoXM",
-        "title": "Perpetual Adoration live from St Benedict's, Melbourne",
-        "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
-        "thumbnail": "https://i.ytimg.com/vi/qz8YE61BoXM/hqdefault.jpg",
+        "videoId": "-hD0RCUI8xQ",
+        "title": "Saturday 5th  December 2026 - St Benedict's, Melbourne. Welcome!",
+        "url": "https://www.youtube.com/watch?v=-hD0RCUI8xQ",
+        "thumbnail": "https://i.ytimg.com/vi/-hD0RCUI8xQ/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-04T17:47:40.268Z",
-      "lastLiveAt": "2026-12-04T17:47:40.268Z",
+      "checkedAt": "2026-12-05T00:14:36.852Z",
+      "lastLiveAt": "2026-12-05T00:14:36.852Z",
       "history": [
+        {
+          "videoId": "-hD0RCUI8xQ",
+          "title": "Saturday 5th  December 2026 - St Benedict's, Melbourne. Welcome!",
+          "url": "https://www.youtube.com/watch?v=-hD0RCUI8xQ",
+          "startedAt": "2026-12-05T00:14:36.852Z",
+          "lastSeenLiveAt": "2026-12-05T00:14:36.852Z"
+        },
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
@@ -201,15 +208,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-04T17:47:40.268Z",
-      "lastLiveAt": "2026-12-04T17:47:40.268Z",
+      "checkedAt": "2026-12-05T00:14:36.852Z",
+      "lastLiveAt": "2026-12-05T00:14:36.852Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-03T16:29:02.723Z",
-          "lastSeenLiveAt": "2026-12-04T17:47:40.268Z"
+          "lastSeenLiveAt": "2026-12-05T00:14:36.852Z"
         },
         {
           "videoId": "03pYP2Nmreo",
@@ -322,7 +329,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-04T17:47:40.268Z",
+      "checkedAt": "2026-12-05T00:14:36.852Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -330,7 +337,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-04T17:47:40.268Z",
+      "checkedAt": "2026-12-05T00:14:36.852Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -367,7 +374,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-04T17:47:40.268Z",
+      "checkedAt": "2026-12-05T00:14:36.852Z",
       "lastLiveAt": "2026-11-24T22:54:27.078Z",
       "history": [
         {
@@ -551,7 +558,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-04T17:47:40.268Z",
+      "checkedAt": "2026-12-05T00:14:36.852Z",
       "lastLiveAt": "2026-10-16T18:59:08.268Z",
       "history": [
         {
