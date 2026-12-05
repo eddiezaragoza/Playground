@@ -98,11 +98,6 @@ button:disabled { opacity: .6; }
 .rooms small { color: var(--muted); }
 .count { margin: 14px 0 0; }
 
-/* prices */
-.price { display: flex; align-items: baseline; gap: 10px; background: #f3ebf8; border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
-.price span { font-weight: 800; min-width: 56px; }
-.price b { font-size: 1.6rem; color: var(--purple); }
-.price small { color: var(--muted); }
 
 /* checklist */
 .checklist { list-style: none; padding: 0; margin: 0; }
