@@ -1,0 +1,9 @@
+{
+  "house": ["123 Example Street", "Davenport, FL 33837"],
+  "rooms": [
+    { "who": "Birthday kid & parent", "note": "Birthday girl + mom", "birthday": true },
+    { "who": "Guest family", "note": "Kid + parent" },
+    { "who": "Open", "note": "Spare room", "spare": true }
+  ],
+  "summary": "3 rooms · example only"
+}

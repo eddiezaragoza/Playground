@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npm run dev`. Never commit .dev.vars.
+PARTY_CODE=lego7
+ADMIN_KEY=test-parent-password
+# Local testing only: lowers the per-person daily post limit so the e2e test can hit it.
+POSTS_PER_PERSON=6
+# The house address and room list (in production: npx wrangler secret put PRIVATE_DETAILS < private.json)
+PRIVATE_DETAILS='{"house": ["123 Example Street", "Davenport, FL 33837"], "rooms": [{"who": "Birthday kid & parent", "note": "Birthday girl + mom", "birthday": true}, {"who": "Guest family", "note": "Kid + parent"}, {"who": "Open", "note": "Spare room", "spare": true}], "summary": "3 rooms · example only"}'

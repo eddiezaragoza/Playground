@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e3000b">
+  <title>Emmy's 7th Birthday</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  <link rel="stylesheet" href="__BASE__/a/style.css">
+</head>
+<body>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#countdown">⏰ Countdown</a>
+    <a href="#plan">🗓️ Plan</a>
+    <a href="#where">📍 Where</a>
+    <a href="#rooms">🛏️ Rooms</a>
+    <a href="#money">🎟️ Tickets</a>
+    <a href="#pack">🎒 Pack</a>
+    <a href="#board">💬 Messages</a>
+  </nav>
+
+  <header class="hero">
+    <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="kicker">You're invited to</p>
+    <h1>Emmy's <span class="seven">7th</span> Birthday Adventure!</h1>
+    <p class="lead">A day at <strong>LEGOLAND Florida</strong>, then a pool house sleepover with pizza, cake, games and a movie.</p>
+  </header>
+
+  <main>
+    <section id="countdown" class="card red">
+      <h2 id="cd-title">Countdown to LEGOLAND</h2>
+      <div class="clock" id="clock" aria-live="off">
+        <div><b id="cd-d">–</b><span>days</span></div>
+        <div><b id="cd-h">–</b><span>hours</span></div>
+        <div><b id="cd-m">–</b><span>min</span></div>
+        <div><b id="cd-s">–</b><span>sec</span></div>
+      </div>
+      <p id="cd-note" class="center">Park gates open <strong>Saturday, Dec 12 at 10:00 AM</strong>. Let's be there!</p>
+    </section>
+
+    <section id="plan" class="card yellow">
+      <h2>🗓️ The plan</h2>
+      <p class="hint">Times after 10 AM are a rough guide. We'll go with the kids' energy.</p>
+      <h3>Saturday, Dec 12</h3>
+      <ol class="timeline">
+        <li><time>9:30 AM</time><div><strong>Arrive &amp; park at LEGOLAND</strong><br>Parking and the walk to the gate take a while. Aim for 9:30.</div></li>
+        <li><time>10:00 AM</time><div><strong>Meet at the front entrance</strong><br>Tickets out, group photo, then rides!</div></li>
+        <li><time>~12:30 PM</time><div><strong>Lunch in the park</strong></div></li>
+        <li><time>Afternoon</time><div><strong>Rides, shows &amp; fun</strong><br>Leave when the kids are done, or at park close.</div></li>
+        <li><time>4:00 PM+</time><div><strong>Head to the pool house</strong><br>Check-in opens at 4:00 PM. It's about 20–30 minutes from LEGOLAND.</div></li>
+        <li><time>Evening</time><div><strong>Pizza 🍕, cake 🎂 &amp; Happy Birthday</strong></div></li>
+        <li><time>Evening</time><div><strong>Pool, game room &amp; movie night</strong><br>A grown-up is at the pool any time kids are in it.</div></li>
+        <li><time>Bedtime</time><div><strong>Sleepover! 😴</strong></div></li>
+      </ol>
+      <h3>Sunday, Dec 13</h3>
+      <ol class="timeline">
+        <li><time>Morning</time><div><strong>Breakfast together</strong></div></li>
+        <li><time>9:00 AM</time><div><strong>Pack up</strong><br>Check under beds and in the bathrooms for chargers and swimsuits.</div></li>
+        <li><time>10:00 AM</time><div><strong>Checkout</strong><br>Everyone out by 10:00 AM, then head home.</div></li>
+      </ol>
+      <p><a class="btn ghost" id="ics" download="emmy-7th-birthday.ics" href="#">📅 Add to my calendar</a></p>
+    </section>
+
+    <section id="where" class="card blue" data-house="__HOUSE_TEXT__">
+      <h2>📍 Where</h2>
+      <div class="place">
+        <h3>LEGOLAND® Florida Resort</h3>
+        <p>1 Legoland Way<br>Winter Haven, FL 33884</p>
+        <p class="links">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=LEGOLAND+Florida+Resort+1+Legoland+Way+Winter+Haven+FL+33884" target="_blank" rel="noopener">Google Maps</a>
+          <a class="btn ghost" href="https://maps.apple.com/?q=LEGOLAND+Florida+Resort&amp;address=1+Legoland+Way,+Winter+Haven,+FL+33884" target="_blank" rel="noopener">Apple Maps</a>
+        </p>
+      </div>
+      <div class="place">
+        <h3>🏠 The pool house (Davenport)</h3>
+        <p>__HOUSE_HTML__</p>
+        <p class="facts"><span>Check-in <b>Sat 4:00 PM</b></span><span>Checkout <b>Sun 10:00 AM</b></span></p>
+        <p class="facts"><span>7 bedrooms</span><span>9 beds</span><span>5.5 baths</span><span>Pool</span><span>Game room</span><span>Home theater</span></p>
+        <p class="links">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=__HOUSE_Q__" target="_blank" rel="noopener">Google Maps</a>
+          <a class="btn ghost" href="https://maps.apple.com/?address=__HOUSE_Q__" target="_blank" rel="noopener">Apple Maps</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="rooms" class="card green">
+      <h2>🛏️ Who's sleeping where</h2>
+      <ul class="rooms">__ROOMS__</ul>
+      <p class="center count">__ROOMS_SUMMARY__</p>
+    </section>
+
+    <section id="money" class="card purple">
+      <h2>🎟️ Tickets &amp; house</h2>
+      <h3>LEGOLAND tickets</h3>
+      <p>We found a Groupon deal for <strong>LEGOLAND + SEA LIFE</strong>:</p>
+      <div class="price"><span>Kids</span><b>$29</b><small>with an adult ticket</small></div>
+      <div class="price"><span>Adults</span><b>$78</b><small>up to 4 kids per adult ticket</small></div>
+      <p>We're covering <strong>Emmy and her friends' tickets</strong> for the day. If you're coming or bringing more kids, you can buy your own tickets with the same Groupon deal.</p>
+      <h3>The house</h3>
+      <p>The house is <strong>$577 for the night</strong>. We're asking each family who stays to chip in <strong>$50 for the whole family</strong>. It keeps the trip affordable and gives the kids an amazing place to hang out together.</p>
+    </section>
+
+    <section id="pack" class="card orange">
+      <h2>🎒 What to bring</h2>
+      <p class="hint">Tap to check things off. It's saved on your phone.</p>
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox" data-k="swim"> Swimsuit &amp; towel</label></li>
+        <li><label><input type="checkbox" data-k="pjs"> Pajamas, toothbrush &amp; toothpaste</label></li>
+        <li><label><input type="checkbox" data-k="clothes"> Change of clothes for LEGOLAND</label></li>
+        <li><label><input type="checkbox" data-k="sweat"> Sweatshirt or jacket (December nights get cool)</label></li>
+        <li><label><input type="checkbox" data-k="sun"> Sunscreen, hat &amp; sunglasses</label></li>
+        <li><label><input type="checkbox" data-k="water"> Water bottle</label></li>
+        <li><label><input type="checkbox" data-k="charger"> Phone charger</label></li>
+        <li><label><input type="checkbox" data-k="tickets"> LEGOLAND tickets on your phone</label></li>
+        <li><label><input type="checkbox" data-k="snacks"> Any snacks or drinks you'd like</label></li>
+        <li><label><input type="checkbox" data-k="vibes"> Birthday vibes 🎉</label></li>
+      </ul>
+    </section>
+
+    <section id="board" class="card pink">
+      <h2>💬 Message board</h2>
+      <p class="hint">Say hi, wish Emmy a happy birthday, or ask a question. Everyone with the code can see it.</p>
+      <form id="post" class="post-form">
+        <label for="p-name">Your name</label>
+        <input id="p-name" maxlength="40" placeholder="Your name (and whose grown-up you are)" required>
+        <fieldset class="emoji-pick" id="emoji">
+          <legend>Pick a sticker</legend>
+        </fieldset>
+        <label for="p-text">Message</label>
+        <textarea id="p-text" maxlength="500" rows="3" placeholder="Happy birthday Emmy! 🎉" required></textarea>
+        <div class="row"><small id="p-left">500 left</small><button type="submit">Post 🧱</button></div>
+        <p id="p-msg" class="msg" role="status" aria-live="polite"></p>
+      </form>
+      <ul id="posts" class="posts" aria-live="polite"></ul>
+      <p id="posts-empty" class="center hint" hidden>No messages yet. Be the first!</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with 🧱 for Emmy's 7th birthday</p>
+    <details id="parent">
+      <summary>Parents</summary>
+      <form id="parent-form">
+        <label for="pw">Parent password (to remove messages)</label>
+        <input id="pw" type="password" autocomplete="current-password">
+        <button type="submit">Sign in</button>
+        <p id="pw-msg" class="msg" role="status"></p>
+      </form>
+    </details>
+  </footer>
+  <script src="__BASE__/a/page.js"></script>
+</body>
+</html>

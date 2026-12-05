@@ -31,6 +31,11 @@ Photo sharing and a live slideshow for a celebration of life. Guests scan a QR c
 needed, and the photos appear in a full-screen slideshow while it runs. Cloudflare Worker + Durable Object on the `/vicky*` route.
 See [remember/README.md](remember/README.md).
 
+## Emmy's birthday (eddiezaragoza.com/emmy)
+
+Planning page for Emmy's 7th birthday at LEGOLAND Florida: countdown, plan, rooms and a guest message board, behind a party code.
+Cloudflare Worker + Durable Object on the `/emmy*` route. See [emmy/README.md](emmy/README.md).
+
 ## Contact
 
 - Email: [edward.zaragoza@gmail.com](mailto:edward.zaragoza@gmail.com)

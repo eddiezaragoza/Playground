@@ -1,0 +1,27 @@
+# Emmy's 7th birthday planning page at eddiezaragoza.com/emmy (the rest of the site stays on GitHub Pages).
+# Message board posts live in one Durable Object (SQLite), so it fits the free plan.
+# Secrets are NOT in this file. Set them with:
+#   npx wrangler secret put PARTY_CODE   (the code guests type to get in; put it in the group text)
+#   npx wrangler secret put ADMIN_KEY    (parents' password: delete any message)
+name = "emmy-birthday"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+routes = [{ pattern = "eddiezaragoza.com/emmy*", zone_name = "eddiezaragoza.com" }]
+
+[vars]
+SLUG = "emmy" # must match the route above
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "Board"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Board"]
+
+# Ship the browser files as plain text strings inside the Worker bundle.
+[[rules]]
+type = "Text"
+globs = ["**/client/*.html", "**/client/*.js", "**/client/*.css"]
+fallthrough = false
