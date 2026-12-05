@@ -39,10 +39,10 @@
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//eddiezaragoza.com//emmy//EN', 'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT', 'UID:emmy-7th-legoland-2026@eddiezaragoza.com', 'DTSTAMP:20261201T000000Z',
-    'DTSTART:20261212T143000Z', 'DTEND:20261212T210000Z',
+    'DTSTART:20261212T150000Z', 'DTEND:20261212T210000Z',
     "SUMMARY:Emmy's 7th birthday - LEGOLAND (meet at entrance 10 AM)",
     'LOCATION:LEGOLAND Florida Resort\\, 1 Legoland Way\\, Winter Haven\\, FL 33884',
-    'DESCRIPTION:Arrive and park by 9:30 AM. Meet at the front entrance at 10:00 AM.',
+    'DESCRIPTION:Arrive at 10:00 AM and meet at the front entrance.',
     'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', "DESCRIPTION:Emmy's LEGOLAND day is tomorrow!", 'END:VALARM',
     'END:VEVENT',
     'BEGIN:VEVENT', 'UID:emmy-7th-sleepover-2026@eddiezaragoza.com', 'DTSTAMP:20261201T000000Z',
