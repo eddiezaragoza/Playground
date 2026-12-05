@@ -66,7 +66,8 @@
     });
   }
 
-  // ---------- message board ----------
+  // ---------- message board (only on the Worker version; the static page has no server) ----------
+  if (!$('post')) return;
   const EMOJI = ['🎂', '🎉', '🧱', '🎈', '🏊', '🎢', '🍕', '💖', '⭐', '🦖'];
   const ME_KEY = 'emmy:me';
   let me = '';

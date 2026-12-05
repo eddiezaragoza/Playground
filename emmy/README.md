@@ -39,3 +39,12 @@ npm run test:e2e       # 7 API tests: code screen, wrong codes, posting, trimmin
 
 ## Change the details
 Text is in `src/client/page.html`. The countdown time is in `src/client/page.js` (`START`, `CHECKOUT`), and so is the calendar file.
+
+## Static version (no Cloudflare needed): eddiezaragoza.com/emmy.html
+`emmy.html` at the repo root is a single page for GitHub Pages with everything except the message board.
+The content past the password screen is encrypted (AES-GCM, key from the password via PBKDF2-SHA-256, 600k rounds),
+so the public repo only holds ciphertext. Passwords ignore case, spaces and punctuation. Rebuild after any change, or to change the password:
+```
+cd emmy
+EMMY_PASSWORD='your phrase' node tools/build-static.mjs   # needs private.json
+```
