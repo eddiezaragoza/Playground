@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:13:40.465Z",
+  "generatedAt": "2026-12-10T10:26:58.211Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-09T22:13:40.465Z",
-      "lastLiveAt": "2026-12-09T22:13:40.465Z",
+      "checkedAt": "2026-12-10T10:26:58.211Z",
+      "lastLiveAt": "2026-12-10T10:26:58.211Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-09T06:59:42.259Z",
-          "lastSeenLiveAt": "2026-12-09T22:13:40.465Z"
+          "lastSeenLiveAt": "2026-12-10T10:26:58.211Z"
         },
         {
           "videoId": "VCVorBoliXQ",
@@ -229,15 +229,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-09T22:13:40.465Z",
-      "lastLiveAt": "2026-12-09T22:13:40.465Z",
+      "checkedAt": "2026-12-10T10:26:58.211Z",
+      "lastLiveAt": "2026-12-10T10:26:58.211Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-03T16:29:02.723Z",
-          "lastSeenLiveAt": "2026-12-09T22:13:40.465Z"
+          "lastSeenLiveAt": "2026-12-10T10:26:58.211Z"
         },
         {
           "videoId": "03pYP2Nmreo",
@@ -350,7 +350,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-09T22:13:40.465Z",
+      "checkedAt": "2026-12-10T10:26:58.211Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -358,7 +358,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-09T22:13:40.465Z",
+      "checkedAt": "2026-12-10T10:26:58.211Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -393,15 +393,9 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "live",
-        "videoId": "aSYuK3Gp5nI",
-        "title": "Café con Cristo Radio Show - Cómo esperas también importa",
-        "url": "https://www.youtube.com/watch?v=aSYuK3Gp5nI",
-        "thumbnail": "https://i.ytimg.com/vi/aSYuK3Gp5nI/hqdefault.jpg",
-        "startedAt": null,
-        "embeddable": true
+        "state": "offline"
       },
-      "checkedAt": "2026-12-09T22:13:40.465Z",
+      "checkedAt": "2026-12-10T10:26:58.211Z",
       "lastLiveAt": "2026-12-09T22:13:40.465Z",
       "history": [
         {
@@ -592,7 +586,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-09T22:13:40.465Z",
+      "checkedAt": "2026-12-10T10:26:58.211Z",
       "lastLiveAt": "2026-10-16T18:59:08.268Z",
       "history": [
         {
