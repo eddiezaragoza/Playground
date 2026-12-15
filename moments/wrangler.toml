@@ -1,0 +1,25 @@
+# Moments: photo sharing + live slideshow for any event, at eddiezaragoza.com/e/<event>.
+# Separate from the `remember` Worker (Vicki's page): own name, routes, storage and secrets.
+# Secrets (NOT in this file): OWNER_KEY (owner page password), SECRET (random, 32+ bytes).
+name = "moments"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+routes = [{ pattern = "eddiezaragoza.com/e/*", zone_name = "eddiezaragoza.com" }]
+
+[[durable_objects.bindings]]
+name = "EVENTS"
+class_name = "EventStore"
+
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "Registry"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["EventStore", "Registry"]
+
+[[rules]]
+type = "Text"
+globs = ["**/client/*.html", "**/client/*.js", "**/client/*.css"]
+fallthrough = false

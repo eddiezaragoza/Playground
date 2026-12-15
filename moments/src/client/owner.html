@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-scheme="lavender">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Moments · Owner</title>
+<link rel="stylesheet" href="__BASE__/a/style.css">
+<script type="module" src="__BASE__/a/owner.js"></script>
+</head>
+<body class="admin owner" data-base="__BASE__">
+<main class="wrap wide">
+  <header class="admin-head">
+    <div>
+      <p class="kicker">Moments</p>
+      <h1>Your events</h1>
+    </div>
+    <button type="button" id="logout" class="button small secondary" hidden>Sign out</button>
+  </header>
+
+  <section class="card narrow" id="login" hidden>
+    <h2>Sign in</h2>
+    <form id="login-form">
+      <label class="field"><span>Owner password</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card storage" id="storage">
+      <h2>Storage</h2>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5000" id="storage-bar"><div></div></div>
+      <p id="storage-text"></p>
+      <p class="hint" id="storage-hint"></p>
+    </section>
+
+    <section class="card created" id="created" hidden>
+      <h2>Event created</h2>
+      <p>Send these to the family. The password is shown only now.</p>
+      <dl>
+        <dt>Guest link</dt><dd><span class="mono" id="cr-guest"></span><button type="button" class="button tiny secondary" data-copy="cr-guest">Copy</button></dd>
+        <dt>Family page</dt><dd><span class="mono" id="cr-admin"></span><button type="button" class="button tiny secondary" data-copy="cr-admin">Copy</button></dd>
+        <dt>Family password</dt><dd><span class="mono" id="cr-password"></span><button type="button" class="button tiny secondary" data-copy="cr-password">Copy</button></dd>
+      </dl>
+      <div class="row">
+        <button type="button" class="button small" id="cr-copy-all">Copy all three</button>
+        <button type="button" class="button small secondary" id="cr-close">Done</button>
+        <span class="saved" id="cr-copied" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Events</h2>
+      <table class="events">
+        <thead><tr><th>Name</th><th>Address</th><th>Kind</th><th class="num">Photos</th><th class="num">MB</th><th>Created</th><th></th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+      <p class="note-line" id="list-msg" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>New event</h2>
+      <form id="create-form" class="settings" novalidate>
+        <div class="create-grid">
+          <div>
+            <label class="field"><span>Address</span><input id="c-slug" maxlength="40" required placeholder="smith-wedding" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+            <p class="slug-check" id="c-check" role="status"></p>
+          </div>
+          <label class="field"><span>Name</span><input id="c-name" maxlength="60" required placeholder="Ana &amp; Luis"></label>
+          <label class="field"><span>Kind of event</span><select id="c-type"></select></label>
+          <label class="field"><span>Colors</span><select id="c-scheme"></select></label>
+          <label class="field"><span>Slideshow style</span><select id="c-style"></select></label>
+          <div class="field">
+            <label for="c-password"><span>Family password</span></label>
+            <div class="pw-row">
+              <input id="c-password" type="text" minlength="4" maxlength="200" required autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button type="button" class="button small secondary" id="c-make-pw">Make one for me</button>
+            </div>
+          </div>
+          <label class="field"><span>Photo limit (optional, 1 to 300)</span><input id="c-max" type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="Empty = up to 3,000"></label>
+        </div>
+        <div class="row"><button class="button small" type="submit" id="c-submit">Create event</button></div>
+        <p class="error" id="c-error" role="alert"></p>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-scheme="__SCHEME__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>__NAME__ · Family page</title>
+<link rel="stylesheet" href="__BASE__/a/style.css">
+<script type="module" src="__BASE__/a/admin.js"></script>
+</head>
+<body class="admin" data-base="__BASE__" data-scheme="__SCHEME__" data-style="__STYLE__">
+<main class="wrap wide">
+  <header class="admin-head">
+    <div>
+      <p class="kicker">Family page</p>
+      <h1>__NAME__</h1>
+    </div>
+    <button type="button" id="logout" class="button small secondary" hidden>Sign out</button>
+  </header>
+
+  <section class="card narrow" id="login" hidden>
+    <h2>Sign in</h2>
+    <form id="login-form">
+      <label class="field"><span>Family password</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="stats" id="stats"></section>
+
+    <section class="card">
+      <h2>Share and show</h2>
+      <div class="links">
+        <div>
+          <h3>Link for guests</h3>
+          <p class="mono" id="guest-url"></p>
+          <div class="row">
+            <button type="button" class="button small" id="copy-guest">Copy link</button>
+            <a class="button small secondary" href="__BASE__" target="_blank" rel="noopener">Open</a>
+            <a class="button small secondary" href="__BASE__/card" target="_blank" rel="noopener">Print QR cards</a>
+          </div>
+          <p class="hint">Text this link to family before the service so photos are in the slideshow on the day.</p>
+        </div>
+        <div>
+          <h3>Slideshow</h3>
+          <p class="hint">Open this on the computer connected to the TV or projector. Anyone with this link can watch the slideshow, so only give it to whoever runs the screen.</p>
+          <div class="row">
+            <a class="button small" id="open-show" target="_blank" rel="noopener">Open slideshow</a>
+            <button type="button" class="button small secondary" id="copy-show">Copy slideshow link</button>
+            <button type="button" class="button small secondary" id="new-show">Make a new slideshow link</button>
+          </div>
+          <div class="confirm-box" id="new-show-box" hidden>
+            <p>The old link will stop working. Whoever runs the screen will need the new one.</p>
+            <div class="row">
+              <button type="button" class="button small" id="new-show-yes">Make a new link</button>
+              <button type="button" class="button small secondary" id="new-show-no">Cancel</button>
+            </div>
+          </div>
+          <p class="note-line" id="show-msg" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Page details</h2>
+      <form id="settings-form" class="settings">
+        <label class="field"><span>Name</span><input id="s-name" maxlength="60" required></label>
+        <label class="field"><span>Kind of event</span><select id="s-type"></select></label>
+        <div class="field">
+          <label for="s-scheme"><span>Colors</span></label>
+          <select id="s-scheme"></select>
+          <div class="swatches" id="s-swatches" role="group" aria-label="Colors"></div>
+        </div>
+        <label class="field"><span>Slideshow style</span><select id="s-style"></select></label>
+        <label class="field"><span>Line under the name</span><input id="s-subtitle" maxlength="120" data-wording="subtitle"></label>
+        <label class="field"><span>Message to guests</span><textarea id="s-intro" maxlength="600" rows="3" data-wording="intro"></textarea></label>
+        <details class="wording" id="s-wording">
+          <summary>Wording</summary>
+          <p class="hint">Leave a box empty to use the wording for this kind of event (shown in grey).</p>
+          <label class="field"><span>Small line above the name</span><input id="s-kicker" maxlength="200" data-wording="kicker"></label>
+          <label class="field"><span>Slideshow title card line</span><input id="s-titleKicker" maxlength="200" data-wording="titleKicker"></label>
+          <label class="field"><span>Ask on the QR cards</span><input id="s-cardAsk" maxlength="200" data-wording="cardAsk"></label>
+          <label class="field"><span>Hint in the guest note box</span><input id="s-notePlaceholder" maxlength="200" data-wording="notePlaceholder"></label>
+        </details>
+        <label class="check"><input type="checkbox" id="s-approval"> Check new photos before they appear in the slideshow</label>
+        <label class="check"><input type="checkbox" id="s-guestshow"> Guests can watch the slideshow</label>
+        <p class="hint check-hint">Anyone with the guest link can watch. Hidden photos and photos waiting for you never show, and full-size originals stay private.</p>
+        <div class="row"><button class="button small" type="submit">Save</button><span class="saved" id="saved"></span></div>
+        <p class="error" id="settings-error" role="alert"></p>
+      </form>
+      <div class="cover-edit">
+        <div class="cover" id="cover-preview" data-cover="__COVER__" data-initial="__INITIAL__"></div>
+        <div>
+          <h3>Cover photo</h3>
+          <p class="hint">Shown at the top of the guest page, on the QR cards and on the slideshow's title card.</p>
+          <div class="row">
+            <label class="button small" for="cover-file">Choose cover photo</label>
+            <button type="button" class="button small secondary" id="cover-adjust" hidden>Adjust</button>
+            <button type="button" class="button small secondary" id="cover-remove">Remove</button>
+          </div>
+          <input type="file" id="cover-file" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="crop" id="crop" hidden>
+        <h3>Position the cover photo</h3>
+        <p class="hint">Drag the photo to move it. Zoom with the slider, by pinching, or with the mouse wheel. The circle shows exactly what guests will see.</p>
+        <div class="crop-view" id="crop-view" tabindex="0" role="group" aria-label="Cover photo position. Arrow keys move the photo, plus and minus zoom.">
+          <canvas id="crop-canvas"></canvas>
+          <div class="crop-mask" aria-hidden="true"></div>
+        </div>
+        <label class="field crop-zoom"><span>Zoom</span><input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></label>
+        <p class="error" id="crop-error" role="alert"></p>
+        <div class="row">
+          <button type="button" class="button small" id="crop-save">Save cover</button>
+          <button type="button" class="button small secondary" id="crop-cancel">Cancel</button>
+          <span class="hint" id="crop-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Family password</h2>
+      <form id="password-form" class="settings narrow-form">
+        <label class="field"><span>New family password</span><input id="new-password" type="text" minlength="4" maxlength="200" autocomplete="new-password" required></label>
+        <div class="row"><button class="button small" type="submit">Save password</button><span class="saved" id="pw-saved"></span></div>
+        <p class="hint">Everyone else signed in to this page will need the new password. You stay signed in.</p>
+        <p class="error" id="pw-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="photos-head">
+        <h2>Photos</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" data-filter="all" class="on">All</button>
+          <button type="button" data-filter="pending">Waiting for you</button>
+          <button type="button" data-filter="hidden">Hidden</button>
+        </div>
+      </div>
+      <div class="downloads">
+        <p class="hint" id="download-line">Photos are full size.</p>
+        <div class="row">
+          <button type="button" class="button small" id="download-full">Download full-size album</button>
+          <button type="button" class="button small secondary" id="download-small">Download small copies</button>
+        </div>
+        <p class="hint" id="download-status" role="status"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
