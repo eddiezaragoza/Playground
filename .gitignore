@@ -1,2 +1,5 @@
 # Global board symlink (local convenience, not repo content)
 BOARD.md
+
+__pycache__/
+*.pyc
