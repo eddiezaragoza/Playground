@@ -173,6 +173,14 @@
   }
   body.loose .loose-banner { display: inline-block; }
 
+  .aftershock {
+    margin: 26px auto 0; max-width: 640px; padding: 14px 18px;
+    border: 1px dashed rgba(255, 176, 32, 0.6); border-radius: 10px; background: rgba(0, 0, 0, 0.45);
+    font-size: 15px; line-height: 1.5;
+  }
+  .aftershock b { color: #ffd000; letter-spacing: 2px; }
+  .aftershock .t { display: block; margin-top: 4px; font-family: 'Bungee', sans-serif; font-size: 22px; color: var(--ember); font-variant-numeric: tabular-nums; }
+
   footer { margin-top: 70px; font-size: 12px; opacity: 0.45; line-height: 1.7; }
 
   /* konami */
@@ -203,6 +211,7 @@
     Friday, December 18. Eddie's last day at CrossCountry Consulting.
     Also, by sheer cosmic coincidence, Carol's last day before <strong>three weeks</strong> of PTO.
     Two people walk out the door. Verint stays behind. Nobody is left holding the passwords.
+    And then, on December 31, Janelle, our Salesforce Managing Director, leaves too. Happy New Year.
   </p>
 
   <div class="clock" aria-live="polite">
@@ -213,6 +222,8 @@
   </div>
   <div class="target" id="targetLbl">Until Friday, Dec 18, 5:00 PM Eastern</div>
   <div class="loose-banner">&#128293; HELL IS NOW LOOSE &#128293;</div>
+
+  <div class="aftershock" id="aftershock"><b>&#9888; AFTERSHOCK:</b> Janelle, our Salesforce Managing Director, leaves the company Thursday, Dec 31<span class="t" id="jt">--</span></div>
 
   <div class="meter-wrap">
     <div class="meter-head"><span>Chaos Level</span><span id="pct">0%</span></div>
@@ -225,6 +236,7 @@
     <div class="row head"><div class="c-name">Passenger</div><div class="c-dest">Destination</div><div class="c-ret">Returning</div><div class="c-stat">Status</div></div>
     <div class="row"><div class="c-name">EDDIE</div><div class="c-dest">The Next Adventure</div><div class="c-ret">Never &#128075;</div><div class="c-stat"><span class="pill gone">GONE</span></div></div>
     <div class="row"><div class="c-name">CAROL</div><div class="c-dest">Somewhere with no Wi-Fi</div><div class="c-ret">January-ish</div><div class="c-stat"><span class="pill pto">3 WKS PTO</span></div></div>
+    <div class="row"><div class="c-name">JANELLE</div><div class="c-dest">Out with the old year</div><div class="c-ret">Never &#128075;</div><div class="c-stat"><span class="pill gone">GONE 12/31</span></div></div>
     <div class="row"><div class="c-name">VERINT</div><div class="c-dest">Straight to the Upside Down</div><div class="c-ret">TBD</div><div class="c-stat"><span class="pill doom">ON FIRE</span></div></div>
     <div class="row"><div class="c-name">EVERYONE ELSE</div><div class="c-dest">Staying right here</div><div class="c-ret">&mdash;</div><div class="c-stat"><span class="pill doom">CLAUDE SPEED</span></div></div>
   </div>
@@ -297,8 +309,18 @@
     $('mstatus').textContent = msg;
     document.documentElement.style.setProperty('--heat', (pct / 100).toFixed(3));
   }
-  tick();
-  setInterval(tick, 1000);
+  // Aftershock: Janelle, Thursday Dec 31 2026, 5:00 PM Eastern
+  const JANELLE = new Date('2026-12-31T17:00:00-05:00').getTime();
+  function aftershock() {
+    const d = JANELLE - Date.now();
+    if (d <= 0) { $('jt').textContent = 'She has left the building. The chair is empty.'; return; }
+    const s = Math.floor(d / 1000);
+    $('jt').textContent = Math.floor(s / 86400) + 'd ' + pad(Math.floor((s % 86400) / 3600)) + 'h ' +
+      pad(Math.floor((s % 3600) / 60)) + 'm ' + pad(s % 60) + 's';
+  }
+
+  tick(); aftershock();
+  setInterval(() => { tick(); aftershock(); }, 1000);
 
   // Embers, more of them as the heat rises
   function ember() {
@@ -334,7 +356,9 @@
     ['&#128269;', 'Someone will search Slack for "Eddie said" and find only memes.'],
     ['&#129327;', '"It worked in the sandbox" will be said aloud, unironically.'],
     ['&#128293;', 'A data load will succeed. All 40,000 records. In the wrong org.'],
-    ['&#128064;', 'Someone will finally read the README. It will say "ask Carol."']
+    ['&#128064;', 'Someone will finally read the README. It will say "ask Carol."'],
+    ['&#127878;', 'On New Year\'s Eve the ball will drop. So will the Salesforce practice leadership.'],
+    ['&#128221;', 'An approval routed to Janelle will sit there until 2028.']
   ];
   let pi = Math.floor(Math.random() * prophecies.length);
   function nextProphecy() {
@@ -360,6 +384,7 @@
     'Deep breath. Now check the handover doc. There IS a handover doc.',
     'Your panic has been logged. Estimated response time: 3 weeks.',
     'Escalated to management. Management is also panicking.',
+    'Escalated to the Managing Director. The Managing Director is leaving on the 31st.',
     'Panic level noted. Recommend snacks.',
     'Error: PANIC_LIMIT_EXCEEDED. Please wait for a governor limit reset.',
     'Have you checked the debug logs? They also left for the holidays.'
