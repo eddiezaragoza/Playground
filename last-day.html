@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown to All Hell Breaking Loose</title>
+<meta name="description" content="Eddie's last day. Carol's last day before 3 weeks of PTO. Same day. Good luck, everyone.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --fire: #ff4d1a;
+    --ember: #ffb020;
+    --ash: #1a1110;
+    --char: #0d0807;
+    --bone: #f5ead8;
+    --heat: 0;            /* 0..1, set by JS as the deadline approaches */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Space Mono', monospace;
+    color: var(--bone);
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(255, 77, 26, calc(0.25 + var(--heat) * 0.55)) 0%, transparent 60%),
+      linear-gradient(180deg, var(--char) 0%, var(--ash) 100%);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body.shake { animation: shake 0.5s; }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    10% { transform: translate(-8px, 4px) rotate(-1deg); }
+    30% { transform: translate(8px, -6px) rotate(1deg); }
+    50% { transform: translate(-6px, 6px) rotate(-0.5deg); }
+    70% { transform: translate(6px, -4px) rotate(0.5deg); }
+    90% { transform: translate(-3px, 2px) rotate(0); }
+  }
+
+  /* rising embers */
+  #embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .ember {
+    position: absolute; bottom: -20px;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 8px 2px var(--fire);
+    animation: rise linear forwards;
+  }
+  @keyframes rise {
+    0% { transform: translate(0, 0); opacity: 1; }
+    100% { transform: translate(var(--drift), -110vh); opacity: 0; }
+  }
+
+  .burst {
+    position: fixed; pointer-events: none; z-index: 50;
+    font-size: 28px; animation: burst 1.4s ease-out forwards;
+  }
+  @keyframes burst {
+    0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+    100% { transform: translate(var(--bx), var(--by)) scale(1.4) rotate(var(--br)); opacity: 0; }
+  }
+
+  main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; text-align: center; }
+
+  .tape {
+    display: inline-block;
+    background: repeating-linear-gradient(45deg, #ffd000 0 18px, #111 18px 36px);
+    padding: 6px; transform: rotate(-1.5deg); margin-bottom: 28px;
+  }
+  .tape span {
+    display: block; background: #111; color: #ffd000;
+    font-family: 'Bungee', sans-serif; letter-spacing: 3px; font-size: 14px; padding: 6px 16px;
+  }
+
+  h1 {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(34px, 7vw, 76px);
+    line-height: 1.02;
+    color: var(--bone);
+    text-shadow: 0 0 calc(10px + var(--heat) * 30px) var(--fire), 0 0 4px var(--ember);
+  }
+  h1 .hell { color: var(--fire); display: inline-block; animation: flicker 2.4s infinite; }
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 55%, 57%, 100% { opacity: 1; }
+    20%, 22%, 56% { opacity: 0.45; }
+  }
+
+  .sub { margin: 18px auto 0; max-width: 680px; font-size: 16px; line-height: 1.6; opacity: 0.85; }
+
+  /* countdown */
+  .clock { display: flex; justify-content: center; gap: clamp(8px, 2vw, 18px); margin: 44px 0 10px; flex-wrap: wrap; }
+  .unit {
+    background: rgba(0, 0, 0, 0.55);
+    border: 2px solid rgba(255, 77, 26, calc(0.35 + var(--heat) * 0.65));
+    border-radius: 14px;
+    width: clamp(78px, 18vw, 150px);
+    padding: 18px 6px 12px;
+    box-shadow: 0 0 calc(var(--heat) * 40px) rgba(255, 77, 26, 0.5), inset 0 0 20px rgba(255, 77, 26, 0.12);
+  }
+  .num { font-family: 'Bungee', sans-serif; font-size: clamp(34px, 8vw, 72px); color: var(--ember); line-height: 1; font-variant-numeric: tabular-nums; }
+  .lbl { margin-top: 8px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; }
+  .target { font-size: 13px; opacity: 0.6; letter-spacing: 1px; }
+
+  /* chaos meter */
+  .meter-wrap { margin: 40px auto 0; max-width: 640px; text-align: left; }
+  .meter-head { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .meter { height: 26px; border-radius: 13px; background: #2a1a16; border: 1px solid #4a2a20; overflow: hidden; }
+  .meter-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #ffd000, var(--ember), var(--fire), #c4001a);
+    transition: width 1s linear;
+  }
+  .meter-status { margin-top: 8px; font-size: 14px; color: var(--ember); min-height: 1.4em; }
+
+  /* departure board */
+  h2 { font-family: 'Bungee', sans-serif; font-size: 22px; letter-spacing: 2px; margin: 64px 0 18px; color: var(--ember); }
+  .board { background: #0a0a0a; border: 3px solid #333; border-radius: 10px; padding: 10px; text-align: left; overflow-x: auto; }
+  .row { display: flex; gap: 12px; padding: 12px 10px; border-bottom: 1px dashed #2b2b2b; font-size: 15px; align-items: center; min-width: 560px; }
+  .row:last-child { border-bottom: none; }
+  .row.head { color: #888; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .c-name { flex: 1.1; color: #ffd000; font-weight: 700; }
+  .c-dest { flex: 1.8; }
+  .c-ret { flex: 1.2; }
+  .c-stat { flex: 1; text-align: right; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+  .pill.gone { background: #c4001a; color: #fff; }
+  .pill.pto { background: #ffb020; color: #111; }
+  .pill.doom { background: #444; color: #ddd; animation: flicker 1.6s infinite; }
+
+  /* prophecies */
+  .prophecy {
+    margin: 0 auto; max-width: 720px; min-height: 92px;
+    background: rgba(0, 0, 0, 0.5); border-left: 4px solid var(--fire); border-radius: 6px;
+    padding: 22px 24px; font-size: 17px; line-height: 1.5; text-align: left;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .prophecy .icon { font-size: 30px; }
+  .prophecy .txt { transition: opacity 0.4s; }
+
+  /* panic button */
+  .panic {
+    margin-top: 56px;
+    font-family: 'Bungee', sans-serif; font-size: 22px; letter-spacing: 2px;
+    color: #fff; background: radial-gradient(circle at 40% 35%, #ff5a3c, #b00010 70%);
+    border: 6px solid #3a0a05; border-radius: 50%;
+    width: 180px; height: 180px; cursor: pointer;
+    box-shadow: 0 10px 0 #5a0d06, 0 0 40px rgba(255, 77, 26, 0.5);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .panic:active { transform: translateY(8px); box-shadow: 0 2px 0 #5a0d06, 0 0 60px rgba(255, 77, 26, 0.8); }
+  .panic-msg { margin-top: 22px; min-height: 1.6em; font-size: 16px; color: var(--ember); }
+  .panic-count { font-size: 12px; opacity: 0.55; margin-top: 6px; }
+
+  /* survival checklist */
+  .checklist { max-width: 640px; margin: 0 auto; text-align: left; }
+  .checklist label {
+    display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.04); border-radius: 6px; cursor: pointer; font-size: 15px; line-height: 1.45;
+  }
+  .checklist input { margin-top: 4px; accent-color: var(--fire); width: 18px; height: 18px; flex-shrink: 0; }
+  .checklist input:checked + span { text-decoration: line-through; opacity: 0.5; }
+  .verdict { margin-top: 12px; font-size: 14px; color: var(--ember); min-height: 1.4em; text-align: center; }
+
+  /* after zero */
+  body.loose .unit { border-color: #c4001a; }
+  body.loose h1 .hell { animation: flicker 0.6s infinite; }
+  .loose-banner {
+    display: none; margin-top: 18px; font-family: 'Bungee', sans-serif; font-size: clamp(20px, 4vw, 34px);
+    color: #fff; background: #c4001a; padding: 10px 18px; transform: rotate(-1deg);
+  }
+  body.loose .loose-banner { display: inline-block; }
+
+  footer { margin-top: 70px; font-size: 12px; opacity: 0.45; line-height: 1.7; }
+
+  /* konami */
+  #konami {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0, 0, 0, 0.92); align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 30px; cursor: pointer;
+  }
+  #konami.on { display: flex; }
+  #konami .big { font-size: 90px; }
+  #konami p { font-family: 'Bungee', sans-serif; font-size: clamp(20px, 4vw, 34px); color: var(--ember); margin-top: 16px; max-width: 760px; }
+  #konami small { margin-top: 18px; opacity: 0.6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #embers { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="embers"></div>
+
+<main>
+  <div class="tape"><span>&#9888; CAUTION &middot; CROSSCOUNTRY CONSULTING &middot; CAUTION &#9888;</span></div>
+
+  <h1>Countdown to<br>All <span class="hell">Hell</span> Breaking Loose</h1>
+  <p class="sub">
+    Friday, December 18. Eddie's last day at CrossCountry Consulting.
+    Also, by sheer cosmic coincidence, Carol's last day before <strong>three weeks</strong> of PTO.
+    Two people walk out the door. Nobody is left holding the passwords.
+  </p>
+
+  <div class="clock" aria-live="polite">
+    <div class="unit"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+    <div class="unit"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+    <div class="unit"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+    <div class="unit"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+  </div>
+  <div class="target" id="targetLbl">Until Friday, Dec 18, 5:00 PM Eastern</div>
+  <div class="loose-banner">&#128293; HELL IS NOW LOOSE &#128293;</div>
+
+  <div class="meter-wrap">
+    <div class="meter-head"><span>Chaos Level</span><span id="pct">0%</span></div>
+    <div class="meter"><div class="meter-fill" id="fill"></div></div>
+    <div class="meter-status" id="mstatus"></div>
+  </div>
+
+  <h2>&#9992; Departures Board</h2>
+  <div class="board">
+    <div class="row head"><div class="c-name">Passenger</div><div class="c-dest">Destination</div><div class="c-ret">Returning</div><div class="c-stat">Status</div></div>
+    <div class="row"><div class="c-name">EDDIE</div><div class="c-dest">The Next Adventure</div><div class="c-ret">Never &#128075;</div><div class="c-stat"><span class="pill gone">GONE</span></div></div>
+    <div class="row"><div class="c-name">CAROL</div><div class="c-dest">Somewhere with no Wi-Fi</div><div class="c-ret">January-ish</div><div class="c-stat"><span class="pill pto">3 WKS PTO</span></div></div>
+    <div class="row"><div class="c-name">THE PROJECT</div><div class="c-dest">Unknown</div><div class="c-ret">TBD</div><div class="c-stat"><span class="pill doom">ON FIRE</span></div></div>
+    <div class="row"><div class="c-name">EVERYONE ELSE</div><div class="c-dest">Staying right here</div><div class="c-ret">&mdash;</div><div class="c-stat"><span class="pill doom">GOOD LUCK</span></div></div>
+  </div>
+
+  <h2>&#128302; Prophecies for Monday, Dec 21</h2>
+  <div class="prophecy"><span class="icon" id="picon">&#128302;</span><span class="txt" id="ptxt">Consulting the oracle...</span></div>
+
+  <button class="panic" id="panic" aria-label="Panic button">PANIC</button>
+  <div class="panic-msg" id="pmsg"></div>
+  <div class="panic-count" id="pcount"></div>
+
+  <h2>&#9989; Survival Checklist (for those who remain)</h2>
+  <div class="checklist" id="checklist"></div>
+  <div class="verdict" id="verdict"></div>
+
+  <footer>
+    Made with love, mild panic, and zero remaining PTO.<br>
+    No sandboxes were harmed in the making of this page. Yet.
+  </footer>
+</main>
+
+<div id="konami" role="dialog" aria-label="Secret">
+  <div class="big">&#127918;</div>
+  <p>CHEAT CODE ACCEPTED: +30 lives granted to everyone still on the project.<br>You're going to need them.</p>
+  <small>(click anywhere to return to the fire)</small>
+</div>
+
+<script>
+(function () {
+  // Friday Dec 18 2026, 5:00 PM Eastern (EST = UTC-5)
+  const TARGET = new Date('2026-12-18T17:00:00-05:00').getTime();
+  // Chaos meter runs from Dec 1 (blissful ignorance) to the deadline
+  const START = new Date('2026-12-01T09:00:00-05:00').getTime();
+
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const levels = [
+    [0,   'DEFCON 5: Everything is fine. Probably.'],
+    [25,  'DEFCON 4: Someone just asked "where is that documented?"'],
+    [50,  'DEFCON 3: Handover docs are being written at alarming speed.'],
+    [70,  'DEFCON 2: "Quick question" messages increasing exponentially.'],
+    [85,  'DEFCON 1: Out-of-office replies are being drafted.'],
+    [95,  'CODE RED: Brace. Brace. Brace.'],
+    [100, 'MELTDOWN: The building is on fire and the fire is on fire.']
+  ];
+
+  function tick() {
+    const now = Date.now();
+    let diff = TARGET - now;
+    const loose = diff <= 0;
+    document.body.classList.toggle('loose', loose);
+
+    if (loose) {
+      diff = now - TARGET; // count UP: how long hell has been loose
+      $('targetLbl').textContent = 'Hell has been loose for...';
+    }
+
+    const s = Math.floor(diff / 1000);
+    $('d').textContent = pad(Math.floor(s / 86400));
+    $('h').textContent = pad(Math.floor((s % 86400) / 3600));
+    $('m').textContent = pad(Math.floor((s % 3600) / 60));
+    $('s').textContent = pad(s % 60);
+
+    const pct = loose ? 100 : Math.max(0, Math.min(100, ((now - START) / (TARGET - START)) * 100));
+    $('fill').style.width = pct.toFixed(2) + '%';
+    $('pct').textContent = pct.toFixed(pct >= 99 && pct < 100 ? 3 : 1) + '%';
+    let msg = levels[0][1];
+    for (const [min, text] of levels) if (pct >= min) msg = text;
+    $('mstatus').textContent = msg;
+    document.documentElement.style.setProperty('--heat', (pct / 100).toFixed(3));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Embers, more of them as the heat rises
+  function ember() {
+    const heat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--heat')) || 0;
+    const e = document.createElement('div');
+    e.className = 'ember';
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+    e.style.animationDuration = (5 + Math.random() * 6) + 's';
+    const size = 2 + Math.random() * 4;
+    e.style.width = e.style.height = size + 'px';
+    $('embers').appendChild(e);
+    setTimeout(() => e.remove(), 11500);
+    setTimeout(ember, 900 - heat * 750 + Math.random() * 300);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) ember();
+
+  // Prophecies
+  const prophecies = [
+    ['&#128165;', 'A sandbox will refresh itself out of pure spite.'],
+    ['&#128273;', '"Who has the admin password?" will be asked. Nobody will answer.'],
+    ['&#128197;', 'Someone will deploy to production on a Friday afternoon. With confidence.'],
+    ['&#128241;', 'An urgent message will be sent to Eddie. Eddie will be at the beach.'],
+    ['&#127958;', "Carol's out-of-office reply will receive more email than Carol ever did."],
+    ['&#129302;', 'A flow will activate itself. No one will know which version.'],
+    ['&#128203;', 'The handover doc will be opened for the first time on January 3rd.'],
+    ['&#128200;', 'A pricing rule will develop sentience and start offering 100% discounts.'],
+    ['&#9749;', 'The coffee machine will break. This is unrelated but still devastating.'],
+    ['&#128123;', 'A test class that passed for two years will fail for no reason whatsoever.'],
+    ['&#128222;', 'A "quick 15-minute sync" will last two and a half hours.'],
+    ['&#128269;', 'Someone will search Slack for "Eddie said" and find only memes.'],
+    ['&#129327;', '"It worked in the sandbox" will be said aloud, unironically.'],
+    ['&#128293;', 'A data load will succeed. All 40,000 records. In the wrong org.'],
+    ['&#128064;', 'Someone will finally read the README. It will say "ask Carol."']
+  ];
+  let pi = Math.floor(Math.random() * prophecies.length);
+  function nextProphecy() {
+    const t = $('ptxt');
+    t.style.opacity = 0;
+    setTimeout(() => {
+      pi = (pi + 1) % prophecies.length;
+      $('picon').innerHTML = prophecies[pi][0];
+      t.innerHTML = prophecies[pi][1];
+      t.style.opacity = 1;
+    }, 400);
+  }
+  nextProphecy();
+  setInterval(nextProphecy, 5500);
+
+  // Panic button
+  const panicLines = [
+    'Panic acknowledged. Filed under "not my problem anymore".',
+    'Have you tried turning the consultant off and on again?',
+    'Ticket created. Assigned to: Eddie. Status: Eddie no longer works here.',
+    'Panic forwarded to Carol. Carol is on a beach.',
+    'Deep breath. Now check the handover doc. There IS a handover doc.',
+    'Your panic has been logged. Estimated response time: 3 weeks.',
+    'Escalated to management. Management is also panicking.',
+    'Panic level noted. Recommend snacks.',
+    'Error: PANIC_LIMIT_EXCEEDED. Please wait for a governor limit reset.',
+    'Have you checked the debug logs? They also left for the holidays.'
+  ];
+  let presses = 0;
+  const emojis = ['&#128293;', '&#128561;', '&#128165;', '&#9889;', '&#128128;', '&#127754;'];
+  $('panic').addEventListener('click', (ev) => {
+    presses++;
+    $('pmsg').textContent = panicLines[(presses - 1) % panicLines.length];
+    $('pcount').textContent = presses === 1 ? 'Panicked once.' : 'Panicked ' + presses + ' times. ' + (presses > 9 ? 'This is fine.' : '');
+    document.body.classList.remove('shake');
+    void document.body.offsetWidth;
+    document.body.classList.add('shake');
+    const r = ev.currentTarget.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('div');
+      b.className = 'burst';
+      b.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      b.style.left = (r.left + r.width / 2 - 14) + 'px';
+      b.style.top = (r.top + r.height / 2 - 14) + 'px';
+      const a = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 160;
+      b.style.setProperty('--bx', Math.cos(a) * dist + 'px');
+      b.style.setProperty('--by', Math.sin(a) * dist + 'px');
+      b.style.setProperty('--br', (Math.random() * 360 - 180) + 'deg');
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1500);
+    }
+  });
+
+  // Survival checklist
+  const items = [
+    'Write down every password before Friday at 4:59 PM',
+    'Ask Eddie that "one quick question" you have been saving',
+    "Memorize Carol's PTO return date and circle it in red",
+    'Locate the handover doc (it exists, I promise)',
+    'Stockpile coffee for three weeks minimum',
+    'Practice saying "let me get back to you on that" with a straight face',
+    'Accept that Monday is going to be a lot'
+  ];
+  const verdicts = [
+    'You are not prepared.',
+    'You are slightly less not prepared.',
+    'Progress! Still doomed, but with progress.',
+    'Halfway to survival. Keep going.',
+    'Look at you, almost competent.',
+    'You might actually make it.',
+    'One more. Do not stop now.',
+    'Fully prepared. Hell trembles before you. &#128170;'
+  ];
+  const cl = $('checklist');
+  items.forEach((txt, i) => {
+    const lab = document.createElement('label');
+    lab.innerHTML = '<input type="checkbox" data-i="' + i + '"><span></span>';
+    lab.querySelector('span').textContent = txt;
+    cl.appendChild(lab);
+  });
+  function verdict() {
+    const n = cl.querySelectorAll('input:checked').length;
+    $('verdict').innerHTML = verdicts[n];
+  }
+  cl.addEventListener('change', verdict);
+  verdict();
+
+  // Konami code
+  const code = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let k = 0;
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    k = key === code[k] ? k + 1 : (key === code[0] ? 1 : 0);
+    if (k === code.length) { $('konami').classList.add('on'); k = 0; }
+  });
+  $('konami').addEventListener('click', () => $('konami').classList.remove('on'));
+})();
+</script>
+</body>
+</html>
