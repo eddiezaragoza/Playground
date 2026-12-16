@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:41:29.979Z",
+  "generatedAt": "2026-12-16T19:39:37.411Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-16T09:41:29.979Z",
-      "lastLiveAt": "2026-12-16T09:41:29.979Z",
+      "checkedAt": "2026-12-16T19:39:37.411Z",
+      "lastLiveAt": "2026-12-16T19:39:37.411Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-09T06:59:42.259Z",
-          "lastSeenLiveAt": "2026-12-16T09:41:29.979Z"
+          "lastSeenLiveAt": "2026-12-16T19:39:37.411Z"
         },
         {
           "videoId": "VCVorBoliXQ",
@@ -222,16 +222,23 @@
     "vatican-news": {
       "current": {
         "state": "live",
-        "videoId": "gBQtkdKtcHw",
-        "title": "Udienza Generale, 16 dicembre 2026 - Papa Leone XIV LIS",
-        "url": "https://www.youtube.com/watch?v=gBQtkdKtcHw",
-        "thumbnail": "https://i.ytimg.com/vi/gBQtkdKtcHw/hqdefault.jpg",
+        "videoId": "r6_6NNEwFgg",
+        "title": "Vatican Media Live",
+        "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
+        "thumbnail": "https://i.ytimg.com/vi/r6_6NNEwFgg/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-16T09:41:29.979Z",
-      "lastLiveAt": "2026-12-16T09:41:29.979Z",
+      "checkedAt": "2026-12-16T19:39:37.411Z",
+      "lastLiveAt": "2026-12-16T19:39:37.411Z",
       "history": [
+        {
+          "videoId": "r6_6NNEwFgg",
+          "title": "Vatican Media Live",
+          "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
+          "startedAt": "2026-12-16T19:39:37.411Z",
+          "lastSeenLiveAt": "2026-12-16T19:39:37.411Z"
+        },
         {
           "videoId": "gBQtkdKtcHw",
           "title": "Udienza Generale, 16 dicembre 2026 - Papa Leone XIV LIS",
@@ -357,7 +364,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-16T09:41:29.979Z",
+      "checkedAt": "2026-12-16T19:39:37.411Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -365,7 +372,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-16T09:41:29.979Z",
+      "checkedAt": "2026-12-16T19:39:37.411Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -402,7 +409,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-16T09:41:29.979Z",
+      "checkedAt": "2026-12-16T19:39:37.411Z",
       "lastLiveAt": "2026-12-12T10:30:37.760Z",
       "history": [
         {
@@ -600,7 +607,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-16T09:41:29.979Z",
+      "checkedAt": "2026-12-16T19:39:37.411Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
