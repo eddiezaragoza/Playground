@@ -1,0 +1,20 @@
+<template>
+    <lightning-layout multiple-rows horizontal-align="center">
+        <lightning-layout-item size="12">
+            <lightning-layout multiple-rows horizontal-align="center" vertical-align="stretch" class="slds-card slds-p-around_small">
+                <lightning-layout class="slds-text-align_center container" horizontal-align="center" vertical-align="center">
+                    <label class="slds-card__header-title">{receivedMessage}</label>
+                </lightning-layout>
+            
+            
+                <lightning-layout class="container" horizontal-align="center" vertical-align="center">
+                    <lightning-layout-item>
+                        <button data-button="next" type="button" class="slds-button slds-button_brand dad-button" onclick={handleGetJoke}>{labels.BUTTON_LABEL}</button>
+                        <!-- <lightning-button variant="brand" label={ onclick={handleGetJoke} class="dad-button"></lightning-button> -->
+                    </lightning-layout-item>
+                </lightning-layout>
+
+            </lightning-layout>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

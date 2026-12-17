@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Dad_Jokes_Button_Label</fullName>
+        <categories>Dad Jokes</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dad Jokes Button Label</shortDescription>
+        <value>Get Dad Joke</value>
+    </labels>
+</CustomLabels>

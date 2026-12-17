@@ -1,0 +1,14 @@
+.slds-card {
+    box-shadow: 6px 6px 20px 0 rgb(0 0 0 / 8%);
+    border-radius: 5px;
+    background: var(--lwc-colorBackgroundAlt, rgb(255, 255, 255));
+    min-height: 150px;
+}
+.container {
+    width: 100%;
+}
+.slds-button {
+    padding: 0.25rem 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
