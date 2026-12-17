@@ -270,3 +270,41 @@ initFadeInAnimations();
     }
   }
 })();
+
+// ============================================
+// Dad Joke button (footer)
+// Shuffle-bag: every joke shows once before any repeats.
+// ============================================
+(function () {
+  const btn = document.getElementById("dad-joke-btn");
+  const card = document.getElementById("dad-joke-card");
+  const text = document.getElementById("dad-joke-text");
+  const next = document.getElementById("dad-joke-next");
+  const jokes = window.DAD_JOKES || [];
+  if (!btn || !card || !text || !next || jokes.length === 0) return;
+
+  let bag = [];
+  function nextJoke() {
+    if (bag.length === 0) {
+      bag = jokes.slice();
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+    }
+    return bag.pop();
+  }
+
+  function show() {
+    text.textContent = nextJoke();
+    card.hidden = false;
+    // restart the fade-in on each new joke
+    card.style.animation = "none";
+    void card.offsetWidth;
+    card.style.animation = "";
+    btn.setAttribute("aria-expanded", "true");
+  }
+
+  btn.addEventListener("click", show);
+  next.addEventListener("click", show);
+})();

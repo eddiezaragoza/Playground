@@ -651,6 +651,83 @@ a {
 }
 
 /* ============================================
+   Dad Joke (footer)
+   ============================================ */
+.dad-joke {
+  margin-bottom: 16px;
+}
+
+.dad-joke-btn {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.dad-joke-btn:hover,
+.dad-joke-btn:focus-visible {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.dad-joke-btn:focus-visible,
+.dad-joke-next:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.dad-joke-card {
+  max-width: 460px;
+  margin: 14px auto 0;
+  padding: 16px 20px;
+  background: var(--color-bg-alt);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius);
+  text-align: left;
+  animation: dadJokeIn 0.3s ease;
+}
+
+.dad-joke-text {
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.dad-joke-next {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.dad-joke-next:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+@keyframes dadJokeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dad-joke-card { animation: none; }
+  .dad-joke-btn:hover { transform: none; }
+}
+
+/* ============================================
    Back to Top Button
    ============================================ */
 .back-to-top {
