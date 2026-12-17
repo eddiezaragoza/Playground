@@ -279,9 +279,8 @@ initFadeInAnimations();
   const btn = document.getElementById("dad-joke-btn");
   const card = document.getElementById("dad-joke-card");
   const text = document.getElementById("dad-joke-text");
-  const next = document.getElementById("dad-joke-next");
   const jokes = window.DAD_JOKES || [];
-  if (!btn || !card || !text || !next || jokes.length === 0) return;
+  if (!btn || !card || !text || jokes.length === 0) return;
 
   let bag = [];
   function nextJoke() {
@@ -303,8 +302,43 @@ initFadeInAnimations();
     void card.offsetWidth;
     card.style.animation = "";
     btn.setAttribute("aria-expanded", "true");
+    // the card adds height below the fold, so bring it (and the copyright) into view
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+    });
   }
 
   btn.addEventListener("click", show);
-  next.addEventListener("click", show);
+
+  // Copy button: clipboard API, with a textarea fallback for older/insecure contexts
+  const copyBtn = document.getElementById("dad-joke-copy");
+  let copyTimer;
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const joke = text.textContent;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(joke);
+        ok = true;
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = joke;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+        ta.remove();
+      }
+      copyBtn.textContent = ok ? "Copied!" : "Copy failed";
+      copyBtn.classList.toggle("copied", ok);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.remove("copied");
+      }, 1500);
+    });
+  }
 })();

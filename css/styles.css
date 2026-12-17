@@ -677,8 +677,7 @@ a {
   transform: translateY(-1px);
 }
 
-.dad-joke-btn:focus-visible,
-.dad-joke-next:focus-visible {
+.dad-joke-btn:focus-visible {
   outline: 2px solid var(--color-primary-light);
   outline-offset: 2px;
 }
@@ -700,21 +699,44 @@ a {
   line-height: 1.5;
 }
 
-.dad-joke-next {
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  background: none;
-  border: none;
-  padding: 0;
-  margin-top: 8px;
-  cursor: pointer;
+.dad-joke-card {
+  display: flex;
+  flex-direction: column;
 }
 
-.dad-joke-next:hover {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
+.dad-joke-copy {
+  align-self: flex-end;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 3px 12px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.dad-joke-copy:hover,
+.dad-joke-copy:focus-visible {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.dad-joke-copy:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.dad-joke-copy.copied {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.dad-joke-card[hidden] {
+  display: none;
 }
 
 @keyframes dadJokeIn {
