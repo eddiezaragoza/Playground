@@ -1,19 +1,26 @@
 {
-  "generatedAt": "2026-12-18T18:47:53.505Z",
+  "generatedAt": "2026-12-18T22:29:00.017Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
         "state": "live",
-        "videoId": "qz8YE61BoXM",
-        "title": "Perpetual Adoration live from St Benedict's, Melbourne",
-        "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
-        "thumbnail": "https://i.ytimg.com/vi/qz8YE61BoXM/hqdefault.jpg",
+        "videoId": "0aTS5aFtsCg",
+        "title": "Saturday 19th December 2026 - St Benedict's, Melbourne. Welcome!",
+        "url": "https://www.youtube.com/watch?v=0aTS5aFtsCg",
+        "thumbnail": "https://i.ytimg.com/vi/0aTS5aFtsCg/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-18T18:47:53.505Z",
-      "lastLiveAt": "2026-12-18T18:47:53.505Z",
+      "checkedAt": "2026-12-18T22:29:00.017Z",
+      "lastLiveAt": "2026-12-18T22:29:00.017Z",
       "history": [
+        {
+          "videoId": "0aTS5aFtsCg",
+          "title": "Saturday 19th December 2026 - St Benedict's, Melbourne. Welcome!",
+          "url": "https://www.youtube.com/watch?v=0aTS5aFtsCg",
+          "startedAt": "2026-12-18T22:29:00.017Z",
+          "lastSeenLiveAt": "2026-12-18T22:29:00.017Z"
+        },
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
@@ -229,15 +236,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-18T18:47:53.505Z",
-      "lastLiveAt": "2026-12-18T18:47:53.505Z",
+      "checkedAt": "2026-12-18T22:29:00.017Z",
+      "lastLiveAt": "2026-12-18T22:29:00.017Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-16T19:39:37.411Z",
-          "lastSeenLiveAt": "2026-12-18T18:47:53.505Z"
+          "lastSeenLiveAt": "2026-12-18T22:29:00.017Z"
         },
         {
           "videoId": "gBQtkdKtcHw",
@@ -364,7 +371,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-18T18:47:53.505Z",
+      "checkedAt": "2026-12-18T22:29:00.017Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -372,7 +379,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-18T18:47:53.505Z",
+      "checkedAt": "2026-12-18T22:29:00.017Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -407,11 +414,24 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "offline"
+        "state": "live",
+        "videoId": "kr6OsTQUJuw",
+        "title": "Café con Cristo Radio Show - Cuando José despertó hizo lo que le había mandado el ángel",
+        "url": "https://www.youtube.com/watch?v=kr6OsTQUJuw",
+        "thumbnail": "https://i.ytimg.com/vi/kr6OsTQUJuw/hqdefault.jpg",
+        "startedAt": null,
+        "embeddable": true
       },
-      "checkedAt": "2026-12-18T18:47:53.505Z",
-      "lastLiveAt": "2026-12-12T10:30:37.760Z",
+      "checkedAt": "2026-12-18T22:29:00.017Z",
+      "lastLiveAt": "2026-12-18T22:29:00.017Z",
       "history": [
+        {
+          "videoId": "kr6OsTQUJuw",
+          "title": "Café con Cristo Radio Show - Cuando José despertó hizo lo que le había mandado el ángel",
+          "url": "https://www.youtube.com/watch?v=kr6OsTQUJuw",
+          "startedAt": "2026-12-18T22:29:00.017Z",
+          "lastSeenLiveAt": "2026-12-18T22:29:00.017Z"
+        },
         {
           "videoId": "yMykE87yTNM",
           "title": "🔴 EN VIVO | Santa Misa del Papa León XIV por la Virgen de Guadalupe | 12 de diciembre de 2026",
@@ -605,15 +625,9 @@
     },
     "catholictv": {
       "current": {
-        "state": "upcoming",
-        "videoId": "wYNxK44d4nw",
-        "title": "Live Adoration of the Blessed Sacrament From the CatholicTV Chapel 12/18/26",
-        "url": "https://www.youtube.com/watch?v=wYNxK44d4nw",
-        "thumbnail": "https://i.ytimg.com/vi/wYNxK44d4nw/hqdefault.jpg",
-        "scheduledFor": "2026-12-18T20:00:00.000Z",
-        "embeddable": true
+        "state": "offline"
       },
-      "checkedAt": "2026-12-18T18:47:53.505Z",
+      "checkedAt": "2026-12-18T22:29:00.017Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
