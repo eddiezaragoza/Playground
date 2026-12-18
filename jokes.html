@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Dad jokes, one tap at a time. Setup first, punchline on tap.">
+  <meta name="theme-color" content="#0176d3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dad Jokes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Dad Jokes">
+  <meta property="og:description" content="Tap to reveal the punchline. You've been warned.">
+  <meta property="og:image" content="https://eddiezaragoza.com/images/jokes-icon-512.png">
+  <title>Dad Jokes | Eddie Zaragoza</title>
+  <link rel="manifest" href="jokes.webmanifest">
+  <link rel="icon" type="image/png" href="images/jokes-icon-192.png">
+  <link rel="apple-touch-icon" href="images/jokes-apple-touch.png">
+  <link rel="stylesheet" href="css/jokes.css?v=20261218b">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a href="./" class="home-link" aria-label="Back to eddiezaragoza.com">&#8592;</a>
+      <button type="button" class="pill" id="jotd-btn">&#128197; Today&#39;s Joke</button>
+      <div class="top-right">
+        <button type="button" class="icon-btn" id="sound-btn" aria-pressed="false" aria-label="Sound off">&#128263;</button>
+        <button type="button" class="icon-btn" id="favs-open" aria-label="Open favorites">&#11088;<span class="count" id="fav-count" hidden>0</span></button>
+      </div>
+    </header>
+
+    <div class="progress" aria-live="polite">
+      <div class="progress-bar"><span id="progress-fill"></span></div>
+      <p id="progress-text">0 of 0 heard</p>
+    </div>
+
+    <main class="stage">
+      <article class="card" id="card" tabindex="0" aria-live="polite">
+        <p class="badge" id="badge" hidden>Joke of the Day</p>
+        <p class="setup" id="setup"></p>
+        <p class="punchline" id="punchline"></p>
+        <p class="hint" id="hint">Tap to reveal</p>
+      </article>
+      <p class="swipe-hint" id="swipe-hint">Swipe left for the next one, right to go back</p>
+    </main>
+
+    <nav class="actions" aria-label="Joke actions">
+      <button type="button" class="icon-btn" id="fav-btn" aria-pressed="false" aria-label="Save to favorites">&#9734;</button>
+      <button type="button" class="icon-btn" id="speak-btn" aria-label="Read it aloud">&#128483;&#65039;</button>
+      <button type="button" class="main-btn" id="main-btn">Reveal punchline</button>
+      <button type="button" class="icon-btn" id="share-btn" aria-label="Share this joke">&#128228;</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Favorites</h2>
+      <button type="button" class="icon-btn" id="sheet-close" aria-label="Close favorites">&#10005;</button>
+    </div>
+    <ul class="fav-list" id="fav-list"></ul>
+    <p class="fav-empty" id="fav-empty">No favorites yet. Tap &#9734; on a joke that earned a groan.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="js/dad-jokes.js?v=20261217b"></script>
+  <script src="js/jokes.js?v=20261218b"></script>
+</body>
+</html>

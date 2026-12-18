@@ -704,9 +704,25 @@ a {
   flex-direction: column;
 }
 
-.dad-joke-copy {
-  align-self: flex-end;
+.dad-joke-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 8px;
+}
+
+.dad-joke-more {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.dad-joke-more:hover,
+.dad-joke-more:focus-visible {
+  text-decoration: underline;
+}
+
+.dad-joke-copy {
   font: inherit;
   font-size: 0.75rem;
   font-weight: 600;
