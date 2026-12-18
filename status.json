@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:03:16.629Z",
+  "generatedAt": "2026-12-18T18:47:53.505Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-18T14:03:16.629Z",
-      "lastLiveAt": "2026-12-18T14:03:16.629Z",
+      "checkedAt": "2026-12-18T18:47:53.505Z",
+      "lastLiveAt": "2026-12-18T18:47:53.505Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-09T06:59:42.259Z",
-          "lastSeenLiveAt": "2026-12-18T14:03:16.629Z"
+          "lastSeenLiveAt": "2026-12-18T18:47:53.505Z"
         },
         {
           "videoId": "VCVorBoliXQ",
@@ -229,15 +229,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-18T14:03:16.629Z",
-      "lastLiveAt": "2026-12-18T14:03:16.629Z",
+      "checkedAt": "2026-12-18T18:47:53.505Z",
+      "lastLiveAt": "2026-12-18T18:47:53.505Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-16T19:39:37.411Z",
-          "lastSeenLiveAt": "2026-12-18T14:03:16.629Z"
+          "lastSeenLiveAt": "2026-12-18T18:47:53.505Z"
         },
         {
           "videoId": "gBQtkdKtcHw",
@@ -364,7 +364,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-18T14:03:16.629Z",
+      "checkedAt": "2026-12-18T18:47:53.505Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -372,7 +372,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-18T14:03:16.629Z",
+      "checkedAt": "2026-12-18T18:47:53.505Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -409,7 +409,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-18T14:03:16.629Z",
+      "checkedAt": "2026-12-18T18:47:53.505Z",
       "lastLiveAt": "2026-12-12T10:30:37.760Z",
       "history": [
         {
@@ -605,9 +605,15 @@
     },
     "catholictv": {
       "current": {
-        "state": "offline"
+        "state": "upcoming",
+        "videoId": "wYNxK44d4nw",
+        "title": "Live Adoration of the Blessed Sacrament From the CatholicTV Chapel 12/18/26",
+        "url": "https://www.youtube.com/watch?v=wYNxK44d4nw",
+        "thumbnail": "https://i.ytimg.com/vi/wYNxK44d4nw/hqdefault.jpg",
+        "scheduledFor": "2026-12-18T20:00:00.000Z",
+        "embeddable": true
       },
-      "checkedAt": "2026-12-18T14:03:16.629Z",
+      "checkedAt": "2026-12-18T18:47:53.505Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
