@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>PageBackgroundController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Page_Background_Admin</name>
+    </customPermissions>
+    <description
+  >Edit record page backgrounds from the Record Page Background component (Edit background panel).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Page Background Admin</label>
+</PermissionSet>

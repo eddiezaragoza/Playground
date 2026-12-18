@@ -1,0 +1,77 @@
+:host {
+  display: block;
+}
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.style-host {
+  display: none;
+}
+
+.edit-bar {
+  text-align: right;
+}
+
+.builder-preview {
+  background: #fff;
+}
+
+.preview-swatch {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #c9c9c9;
+  background-size: cover;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.25rem 0;
+}
+
+.swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #c9c9c9;
+  cursor: pointer;
+}
+
+.swatch_selected {
+  box-shadow: 0 0 0 2px #0176d3;
+}
+
+.dropzone {
+  border: 2px dashed #c9c9c9;
+  border-radius: 0.5rem;
+}
+
+.image-preview {
+  display: block;
+  max-height: 8rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Keep the page background visible behind the panel. */
+.backdrop-light {
+  background: rgba(0, 0, 0, 0.25);
+}

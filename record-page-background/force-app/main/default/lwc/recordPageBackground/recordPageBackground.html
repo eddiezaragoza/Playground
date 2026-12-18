@@ -1,0 +1,193 @@
+<template>
+  <template lwc:if={isPreview}>
+    <div
+      class="builder-preview slds-box slds-box_x-small slds-media slds-media_center"
+    >
+      <span
+        class="slds-media__figure preview-swatch"
+        style={previewSwatchStyle}
+      ></span>
+      <span class="slds-media__body slds-text-body_small">{previewText}</span>
+    </div>
+  </template>
+
+  <template lwc:if={isLive}>
+    <div class="layer" lwc:ref="layer" style={layerStyle} aria-hidden="true">
+      <template lwc:if={isMatrix}>
+        <canvas class="media" lwc:ref="canvas" style={canvasStyle}></canvas>
+      </template>
+    </div>
+    <!-- The global <style> is created inside this element so it leaves with the component. -->
+    <div lwc:dom="manual" lwc:ref="styleHost" class="style-host"></div>
+  </template>
+
+  <template lwc:if={canEdit}>
+    <div class="edit-bar">
+      <lightning-button
+        data-id="edit"
+        label="Edit background"
+        icon-name="utility:brush"
+        variant="neutral"
+        onclick={openPanel}
+      ></lightning-button>
+    </div>
+  </template>
+
+  <template lwc:if={panelOpen}>
+    <section
+      data-id="panel"
+      role="dialog"
+      tabindex="-1"
+      aria-modal="true"
+      aria-labelledby="rpb-heading"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <div class="slds-modal__header">
+          <h1 id="rpb-heading" class="slds-modal__title slds-hyphenate">
+            Edit {objectApiName} page background
+          </h1>
+          <p class="slds-m-top_x-small slds-text-body_small">
+            Changes preview on this page now and apply to every {objectApiName}
+            record page that uses this component after you save.
+          </p>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium">
+          <template lwc:if={busy}>
+            <lightning-spinner
+              alternative-text="Working"
+              size="small"
+            ></lightning-spinner>
+          </template>
+
+          <lightning-radio-group
+            data-id="effect"
+            label="Effect"
+            options={effectOptions}
+            value={draftEffect}
+            type="button"
+            onchange={handleEffect}
+          ></lightning-radio-group>
+
+          <div class="slds-m-top_medium">
+            <div class="slds-form-element__label">Background color</div>
+            <div class="swatches">
+              <template for:each={swatches} for:item="sw">
+                <button
+                  key={sw.hex}
+                  type="button"
+                  class={sw.className}
+                  style={sw.style}
+                  data-swatch={sw.hex}
+                  title={sw.hex}
+                  aria-label={sw.label}
+                  onclick={handleSwatch}
+                ></button>
+              </template>
+            </div>
+            <lightning-input
+              data-id="color"
+              type="color"
+              label="Hex color"
+              value={draftColor}
+              onchange={handleColor}
+            ></lightning-input>
+          </div>
+
+          <template lwc:if={showImageOptions}>
+            <div
+              data-id="dropzone"
+              class="dropzone slds-m-top_medium slds-p-around_medium"
+              ondragover={handleDragOver}
+              ondrop={handleDrop}
+            >
+              <p class="slds-text-align_center">
+                Drop an image here (PNG, JPG, GIF or WebP, up to 2 MB)
+              </p>
+              <lightning-input
+                type="file"
+                label="Or choose a file"
+                accept=".png,.jpg,.jpeg,.gif,.webp"
+                onchange={handleFilePick}
+              ></lightning-input>
+              <template lwc:if={draftImagePreview}>
+                <img
+                  class="image-preview slds-m-top_small"
+                  src={draftImagePreview}
+                  alt="Selected background"
+                />
+              </template>
+            </div>
+            <lightning-input
+              data-id="imageUrl"
+              type="text"
+              label="Or image address"
+              placeholder="/resource/MyBackground or https://..."
+              field-level-help="https:// addresses need a Trusted URL (img-src) in Setup."
+              value={draftImageUrl}
+              onchange={handleImageUrl}
+            ></lightning-input>
+          </template>
+
+          <template lwc:if={showMatrixOptions}>
+            <div class="slds-m-top_medium">
+              <lightning-input
+                data-id="matrixColor"
+                type="color"
+                label="Rain color"
+                value={draftMatrixColor}
+                onchange={handleMatrixColor}
+              ></lightning-input>
+              <lightning-slider
+                data-id="matrixSpeed"
+                label="Speed (frames per second)"
+                min="5"
+                max="60"
+                value={draftMatrixSpeed}
+                onchange={handleMatrixSpeed}
+              ></lightning-slider>
+              <lightning-slider
+                data-id="matrixOpacity"
+                label="Opacity (%)"
+                min="10"
+                max="100"
+                value={draftMatrixOpacity}
+                onchange={handleMatrixOpacity}
+              ></lightning-slider>
+            </div>
+          </template>
+
+          <template lwc:if={hasError}>
+            <div
+              data-id="error"
+              class="slds-text-color_error slds-m-top_small"
+              role="alert"
+            >
+              {errorText}
+            </div>
+          </template>
+        </div>
+        <div class="slds-modal__footer">
+          <lightning-button
+            data-id="cancel"
+            label="Cancel"
+            variant="neutral"
+            onclick={closePanel}
+          ></lightning-button>
+          <lightning-button
+            data-id="save"
+            class="slds-m-left_x-small"
+            label="Save"
+            variant="brand"
+            disabled={busy}
+            onclick={handleSave}
+          ></lightning-button>
+        </div>
+      </div>
+    </section>
+    <div
+      class="slds-backdrop slds-backdrop_open backdrop-light"
+      role="presentation"
+    ></div>
+  </template>
+</template>

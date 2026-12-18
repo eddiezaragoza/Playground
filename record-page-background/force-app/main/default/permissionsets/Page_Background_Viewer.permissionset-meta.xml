@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>PageBackgroundController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description
+  >Lets non-admin users load the saved record page background. Without it they see the Lightning App Builder defaults.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Page Background Viewer</label>
+</PermissionSet>

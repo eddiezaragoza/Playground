@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Record Page Background</masterLabel>
+    <description
+  >Replaces this record page's background with a color, an image (animated GIF works) or a Matrix-style code rain. Users with the Page Background Admin permission get an Edit background panel on the page.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property
+        name="effect"
+        type="String"
+        label="Background effect"
+        description="Color, Image or Matrix. Settings saved from the Edit background panel override these defaults for the object."
+        datasource="Color,Image,Matrix"
+        default="Color"
+      />
+            <property
+        name="color"
+        type="String"
+        label="Background color (hex)"
+        description="Page background color, for example #0B0F0C. Also shown behind images and the Matrix rain."
+        placeholder="#0B0F0C"
+        default="#0B0F0C"
+      />
+            <property
+        name="imageUrl"
+        type="String"
+        label="Image URL"
+        description="Used when the effect is Image. https:// address (needs a Trusted URL for img-src) or a same-org path such as /resource/MyBackground."
+        placeholder="/resource/MyBackground"
+      />
+            <property
+        name="matrixColor"
+        type="String"
+        label="Matrix rain color (hex)"
+        description="Color of the falling characters."
+        placeholder="#00FF41"
+        default="#00FF41"
+      />
+            <property
+        name="matrixSpeed"
+        type="Integer"
+        label="Matrix speed (frames per second)"
+        description="5 to 60. Lower values use less CPU."
+        min="5"
+        max="60"
+        default="20"
+      />
+            <property
+        name="matrixOpacity"
+        type="Integer"
+        label="Matrix opacity (%)"
+        description="10 to 100."
+        min="10"
+        max="100"
+        default="100"
+      />
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+            </supportedFormFactors>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
