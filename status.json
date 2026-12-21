@@ -1,19 +1,26 @@
 {
-  "generatedAt": "2026-12-21T14:40:22.337Z",
+  "generatedAt": "2026-12-21T22:15:45.726Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
         "state": "live",
-        "videoId": "qz8YE61BoXM",
-        "title": "Perpetual Adoration live from St Benedict's, Melbourne",
-        "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
-        "thumbnail": "https://i.ytimg.com/vi/qz8YE61BoXM/hqdefault.jpg",
+        "videoId": "7kNePVfpA6A",
+        "title": "Tuesday 22 December 2026 - St Benedict's, Melbourne. Welcome!",
+        "url": "https://www.youtube.com/watch?v=7kNePVfpA6A",
+        "thumbnail": "https://i.ytimg.com/vi/7kNePVfpA6A/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-21T14:40:22.337Z",
-      "lastLiveAt": "2026-12-21T14:40:22.337Z",
+      "checkedAt": "2026-12-21T22:15:45.726Z",
+      "lastLiveAt": "2026-12-21T22:15:45.726Z",
       "history": [
+        {
+          "videoId": "7kNePVfpA6A",
+          "title": "Tuesday 22 December 2026 - St Benedict's, Melbourne. Welcome!",
+          "url": "https://www.youtube.com/watch?v=7kNePVfpA6A",
+          "startedAt": "2026-12-21T22:15:45.726Z",
+          "lastSeenLiveAt": "2026-12-21T22:15:45.726Z"
+        },
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
@@ -257,15 +264,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-21T14:40:22.337Z",
-      "lastLiveAt": "2026-12-21T14:40:22.337Z",
+      "checkedAt": "2026-12-21T22:15:45.726Z",
+      "lastLiveAt": "2026-12-21T22:15:45.726Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-16T19:39:37.411Z",
-          "lastSeenLiveAt": "2026-12-21T14:40:22.337Z"
+          "lastSeenLiveAt": "2026-12-21T22:15:45.726Z"
         },
         {
           "videoId": "gBQtkdKtcHw",
@@ -392,7 +399,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-21T14:40:22.337Z",
+      "checkedAt": "2026-12-21T22:15:45.726Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -400,7 +407,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-21T14:40:22.337Z",
+      "checkedAt": "2026-12-21T22:15:45.726Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -435,11 +442,24 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "offline"
+        "state": "live",
+        "videoId": "YzxQkEqu9Xk",
+        "title": "Café con Cristo Radio Show - Lo que Isabel y María nos enseñan sobre el arte de esperar en Dios",
+        "url": "https://www.youtube.com/watch?v=YzxQkEqu9Xk",
+        "thumbnail": "https://i.ytimg.com/vi/YzxQkEqu9Xk/hqdefault.jpg",
+        "startedAt": null,
+        "embeddable": true
       },
-      "checkedAt": "2026-12-21T14:40:22.337Z",
-      "lastLiveAt": "2026-12-18T22:29:00.017Z",
+      "checkedAt": "2026-12-21T22:15:45.726Z",
+      "lastLiveAt": "2026-12-21T22:15:45.726Z",
       "history": [
+        {
+          "videoId": "YzxQkEqu9Xk",
+          "title": "Café con Cristo Radio Show - Lo que Isabel y María nos enseñan sobre el arte de esperar en Dios",
+          "url": "https://www.youtube.com/watch?v=YzxQkEqu9Xk",
+          "startedAt": "2026-12-21T22:15:45.726Z",
+          "lastSeenLiveAt": "2026-12-21T22:15:45.726Z"
+        },
         {
           "videoId": "kr6OsTQUJuw",
           "title": "Café con Cristo Radio Show - Cuando José despertó hizo lo que le había mandado el ángel",
@@ -642,7 +662,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-21T14:40:22.337Z",
+      "checkedAt": "2026-12-21T22:15:45.726Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
