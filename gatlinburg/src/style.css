@@ -108,21 +108,16 @@ main { max-width: 720px; margin: 0 auto; padding: 8px 14px 24px; }
 
 footer { text-align: center; color: var(--muted); padding: 10px 14px 40px; font-size: .9rem; }
 
-/* password screen */
-body.gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 30px 16px; }
-.gate-card {
-  position: relative; width: 100%; max-width: 420px; color: #fff; text-align: center; overflow: hidden;
-  background: linear-gradient(180deg, var(--sky) 0%, var(--pine) 100%);
-  border-radius: var(--radius); padding: 34px 22px 22px; box-shadow: 0 8px 0 var(--pine-d);
-}
-.gate-card h1 { font-size: clamp(2rem, 10vw, 2.7rem); }
-.gate-card form { background: #fff; color: var(--ink); border-radius: 14px; padding: 6px 16px 14px; margin-top: 18px; text-align: left; }
-.gate-card label { display: block; font-weight: 800; margin: 12px 0 4px; }
-.gate-card input { width: 100%; font: inherit; font-size: 20px; letter-spacing: .3em; text-align: center; padding: 12px 14px; border: 2px solid #ccd6dc; border-radius: 12px; }
-.gate-card input:focus { outline: 3px solid var(--gold); border-color: var(--ink); }
-.gate-card button { width: 100%; margin-top: 12px; font: inherit; font-weight: 800; border: 0; border-radius: 14px; min-height: 48px; cursor: pointer; background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-d); }
-.gate-card button:disabled { opacity: .6; }
-.gate-card .fine { font-size: .85rem; opacity: .9; margin: 14px 0 0; }
+/* password screen: same header as the main page, then the form */
+body.gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px 0; }
+.gate-wrap { width: 100%; max-width: 720px; }
+.gate-form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 10px 18px 18px; margin: 18px 14px 0; box-shadow: 0 6px 0 rgba(0,0,0,.08); }
+.gate-form label { display: block; font-weight: 800; margin: 10px 0 6px; }
+.gate-form input { width: 100%; font: inherit; font-size: 20px; letter-spacing: .3em; text-align: center; padding: 12px 14px; border: 2px solid #ccd6dc; border-radius: 12px; }
+.gate-form input:focus { outline: 3px solid var(--gold); border-color: var(--ink); }
+.gate-form button { width: 100%; margin-top: 12px; font: inherit; font-weight: 800; border: 0; border-radius: 14px; min-height: 48px; cursor: pointer; background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-d); }
+.gate-form button:disabled { opacity: .6; }
+.gate-form .fine { color: var(--muted); font-size: .85rem; margin: 10px 0 0; text-align: center; }
 .msg { min-height: 1.2em; margin: 8px 0 0; font-weight: 700; }
 .msg.bad { color: var(--red); }
 

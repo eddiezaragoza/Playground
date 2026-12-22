@@ -48,17 +48,19 @@ ${css}
 </head>
 <body class="gate">
   <!-- Built by gatlinburg/tools/build-static.mjs. The page content below is encrypted; the password unlocks it in your browser. -->
-  <main class="gate-card" id="gate">
-    <p class="kicker">Zaragoza winter break</p>
-    <h1>Gatlinburg Getaway 🏔️</h1>
-    <p class="lead"><strong>Dec 26 – 30</strong></p>
-    <form id="join" autocomplete="off">
+  <main class="gate-wrap" id="gate">
+    <header class="hero">
+      <p class="kicker">Zaragoza winter break</p>
+      <h1>Gatlinburg Getaway 🏔️</h1>
+      <p class="lead"><strong>Sat Dec 26 – Wed Dec 30</strong><br>Snow, mountains and a cozy cabin.</p>
+    </header>
+    <form id="join" class="gate-form" autocomplete="off">
       <label for="code">Password</label>
       <input id="code" name="code" type="password" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <button type="submit">Let's go! ⛷️</button>
       <p id="msg" class="msg" role="status" aria-live="polite"></p>
+      <p class="fine">Family only. Ask Papa for the password.</p>
     </form>
-    <p class="fine">Family only. Ask Dad for the password.</p>
   </main>
   <script id="data" type="application/json">${blob}</script>
   <script>
