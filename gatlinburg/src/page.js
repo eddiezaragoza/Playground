@@ -39,18 +39,4 @@
   ].join('\r\n');
   $('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
 
-  const KEY = 'gat:pack';
-  let packed = {};
-  try { packed = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
-  const boxes = [...document.querySelectorAll('#checklist input')];
-  const count = () => { $('pack-count').textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} packed`; };
-  for (const box of boxes) {
-    box.checked = !!packed[box.dataset.k];
-    box.addEventListener('change', () => {
-      packed[box.dataset.k] = box.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(packed)); } catch {}
-      count();
-    });
-  }
-  count();
 })();
