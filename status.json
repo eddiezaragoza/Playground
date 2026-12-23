@@ -1,19 +1,26 @@
 {
-  "generatedAt": "2026-12-22T22:26:19.644Z",
+  "generatedAt": "2026-12-23T02:41:44.236Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
         "state": "live",
-        "videoId": "r0pCU3zHsBM",
-        "title": "Wednesday 23rd December 2026 - St Benedict's, Melbourne. Welcome!",
-        "url": "https://www.youtube.com/watch?v=r0pCU3zHsBM",
-        "thumbnail": "https://i.ytimg.com/vi/r0pCU3zHsBM/hqdefault.jpg",
+        "videoId": "qz8YE61BoXM",
+        "title": "Perpetual Adoration live from St Benedict's, Melbourne",
+        "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
+        "thumbnail": "https://i.ytimg.com/vi/qz8YE61BoXM/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-22T22:26:19.644Z",
-      "lastLiveAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T02:41:44.236Z",
+      "lastLiveAt": "2026-12-23T02:41:44.236Z",
       "history": [
+        {
+          "videoId": "qz8YE61BoXM",
+          "title": "Perpetual Adoration live from St Benedict's, Melbourne",
+          "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
+          "startedAt": "2026-12-23T02:41:44.236Z",
+          "lastSeenLiveAt": "2026-12-23T02:41:44.236Z"
+        },
         {
           "videoId": "r0pCU3zHsBM",
           "title": "Wednesday 23rd December 2026 - St Benedict's, Melbourne. Welcome!",
@@ -278,15 +285,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-22T22:26:19.644Z",
-      "lastLiveAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T02:41:44.236Z",
+      "lastLiveAt": "2026-12-23T02:41:44.236Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-16T19:39:37.411Z",
-          "lastSeenLiveAt": "2026-12-22T22:26:19.644Z"
+          "lastSeenLiveAt": "2026-12-23T02:41:44.236Z"
         },
         {
           "videoId": "gBQtkdKtcHw",
@@ -413,7 +420,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T02:41:44.236Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -421,7 +428,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T02:41:44.236Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -456,15 +463,9 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "live",
-        "videoId": "GX7u83BUl2c",
-        "title": "Café con Cristo Radio Show - Aprender a ordernar nuestros deseos según las prioridades del cielo",
-        "url": "https://www.youtube.com/watch?v=GX7u83BUl2c",
-        "thumbnail": "https://i.ytimg.com/vi/GX7u83BUl2c/hqdefault.jpg",
-        "startedAt": null,
-        "embeddable": true
+        "state": "offline"
       },
-      "checkedAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T02:41:44.236Z",
       "lastLiveAt": "2026-12-22T22:26:19.644Z",
       "history": [
         {
@@ -683,7 +684,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T02:41:44.236Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
