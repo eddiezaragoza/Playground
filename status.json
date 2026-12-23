@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:41:44.236Z",
+  "generatedAt": "2026-12-23T09:10:27.823Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-23T02:41:44.236Z",
-      "lastLiveAt": "2026-12-23T02:41:44.236Z",
+      "checkedAt": "2026-12-23T09:10:27.823Z",
+      "lastLiveAt": "2026-12-23T09:10:27.823Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-23T02:41:44.236Z",
-          "lastSeenLiveAt": "2026-12-23T02:41:44.236Z"
+          "lastSeenLiveAt": "2026-12-23T09:10:27.823Z"
         },
         {
           "videoId": "r0pCU3zHsBM",
@@ -278,16 +278,23 @@
     "vatican-news": {
       "current": {
         "state": "live",
-        "videoId": "r6_6NNEwFgg",
-        "title": "Vatican Media Live",
-        "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
-        "thumbnail": "https://i.ytimg.com/vi/r6_6NNEwFgg/hqdefault.jpg",
+        "videoId": "PbrGm2kpyic",
+        "title": "Udienza Generale, 23 dicembre 2026 - Papa Leone XIV LIS",
+        "url": "https://www.youtube.com/watch?v=PbrGm2kpyic",
+        "thumbnail": "https://i.ytimg.com/vi/PbrGm2kpyic/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-23T02:41:44.236Z",
-      "lastLiveAt": "2026-12-23T02:41:44.236Z",
+      "checkedAt": "2026-12-23T09:10:27.823Z",
+      "lastLiveAt": "2026-12-23T09:10:27.823Z",
       "history": [
+        {
+          "videoId": "PbrGm2kpyic",
+          "title": "Udienza Generale, 23 dicembre 2026 - Papa Leone XIV LIS",
+          "url": "https://www.youtube.com/watch?v=PbrGm2kpyic",
+          "startedAt": "2026-12-23T09:10:27.823Z",
+          "lastSeenLiveAt": "2026-12-23T09:10:27.823Z"
+        },
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
@@ -420,7 +427,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-23T02:41:44.236Z",
+      "checkedAt": "2026-12-23T09:10:27.823Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -428,7 +435,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-23T02:41:44.236Z",
+      "checkedAt": "2026-12-23T09:10:27.823Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -463,11 +470,24 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "offline"
+        "state": "live",
+        "videoId": "xy75f3eM8Wc",
+        "title": "EN VIVO | Audiencia General del Papa León XIV desde el Vaticano | 23 de Diciembre de 2026",
+        "url": "https://www.youtube.com/watch?v=xy75f3eM8Wc",
+        "thumbnail": "https://i.ytimg.com/vi/xy75f3eM8Wc/hqdefault.jpg",
+        "startedAt": null,
+        "embeddable": true
       },
-      "checkedAt": "2026-12-23T02:41:44.236Z",
-      "lastLiveAt": "2026-12-22T22:26:19.644Z",
+      "checkedAt": "2026-12-23T09:10:27.823Z",
+      "lastLiveAt": "2026-12-23T09:10:27.823Z",
       "history": [
+        {
+          "videoId": "xy75f3eM8Wc",
+          "title": "EN VIVO | Audiencia General del Papa León XIV desde el Vaticano | 23 de Diciembre de 2026",
+          "url": "https://www.youtube.com/watch?v=xy75f3eM8Wc",
+          "startedAt": "2026-12-23T09:10:27.823Z",
+          "lastSeenLiveAt": "2026-12-23T09:10:27.823Z"
+        },
         {
           "videoId": "GX7u83BUl2c",
           "title": "Café con Cristo Radio Show - Aprender a ordernar nuestros deseos según las prioridades del cielo",
@@ -684,7 +704,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-23T02:41:44.236Z",
+      "checkedAt": "2026-12-23T09:10:27.823Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
