@@ -1,0 +1,22 @@
+# Shared checklists for any trip or event page, at eddiezaragoza.com/lists (the rest of the site stays on GitHub Pages).
+# Each list is its own Durable Object (SQLite), so it fits the free plan.
+# Secret is NOT in this file. Set it with: npx wrangler secret put ADMIN_KEY   (the password for making new lists)
+name = "lists"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+routes = [{ pattern = "eddiezaragoza.com/lists*", zone_name = "eddiezaragoza.com" }]
+
+[[durable_objects.bindings]]
+name = "LISTS"
+class_name = "ListStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ListStore"]
+
+# Ship the browser files as plain text strings inside the Worker bundle.
+[[rules]]
+type = "Text"
+globs = ["**/client/*.html", "**/client/*.js"]
+fallthrough = false
