@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Two copies of the widget sharing one pretend server, to check the screen side without Cloudflare. Serve lists/ and open /test/widget.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget test</title>
+  <style>
+    body { font: 17px/1.45 system-ui, sans-serif; margin: 16px; background: #eef4f7; color: #1b2228; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    section { background: #fff; border-radius: 18px; padding: 18px; border-top: 10px solid #e8a93a; min-width: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <section><h2>Phone A</h2><div id="a" data-shared-list="0123456789abcdef0123456789abcdef"></div></section>
+    <section><h2>Phone B</h2><div id="b" data-shared-list="0123456789abcdef0123456789abcdef"></div></section>
+  </main>
+  <script>
+    localStorage.clear();
+    const id = (n) => String(n).padStart(32, '0');
+    window.db = { title: 'Test', items: [
+      { id: id(1), text: 'Warm coats for everyone', section: 'Snow & cold', who: '', done: false },
+      { id: id(2), text: 'Boots or shoes that tie or strap tight (tubing requires it)', section: 'Snow & cold', who: 'Papa', done: false },
+      { id: id(3), text: 'Road-trip snacks & water', section: 'Car', who: '', done: true }] };
+    window.down = false;
+    window.fetch = async (url, o = {}) => {
+      await new Promise((r) => setTimeout(r, 60));
+      if (window.down) throw new TypeError('no signal');
+      for (const p of o.body ? JSON.parse(o.body).ops : []) {
+        const i = db.items.find((x) => x.id === p.id);
+        if (p.op === 'add' && !i) db.items.push({ id: p.id, text: p.text, section: p.section, who: '', done: false });
+        if (i && p.op === 'check') i.done = p.done;
+        if (i && p.op === 'edit') Object.assign(i, { text: p.text, who: p.who });
+        if (p.op === 'del') db.items = db.items.filter((x) => x.id !== p.id);
+      }
+      return new Response(JSON.stringify(db), { status: 200 });
+    };
+  </script>
+  <script src="/src/client/embed.js"></script>
+</body>
+</html>
