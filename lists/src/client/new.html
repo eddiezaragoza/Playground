@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>New shared checklist</title>
+  <style>
+    body { margin: 0 auto; max-width: 640px; padding: 24px 16px 60px; font: 17px/1.45 system-ui, sans-serif; color: #1b2228; background: #eef4f7; }
+    label { display: block; font-weight: 700; margin: 16px 0 6px; }
+    input, textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #b9c6ce; border-radius: 12px; background: #fff; color: inherit; }
+    button { font: inherit; font-weight: 800; margin-top: 16px; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 12px; background: #1f4d3a; color: #fff; }
+    #msg { font-weight: 700; min-height: 1.4em; }
+    .hint { color: #5a6670; font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <h1>New shared checklist</h1>
+  <form id="new">
+    <label for="title">Name</label>
+    <input id="title" maxlength="80" required placeholder="Hersheypark packing">
+    <label for="items">Items</label>
+    <textarea id="items" rows="14" placeholder="# Clothes&#10;Warm coats&#10;Wool socks&#10;# Car&#10;Snacks"></textarea>
+    <p class="hint">One item per line. Start a line with # to begin a section.</p>
+    <label for="password">Owner password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button>Create checklist</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <section id="done" hidden>
+    <h2>Paste this into the page</h2>
+    <textarea id="snippet" rows="4" readonly aria-label="Snippet"></textarea>
+    <p class="hint">Anyone with this code can edit the list, so only put it on a page that has its own password.</p>
+  </section>
+  <script src="/lists/new.js"></script>
+</body>
+</html>
