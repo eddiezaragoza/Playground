@@ -37,6 +37,9 @@
     'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Gatlinburg trip tomorrow. Leave early!', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');
+  // Shared checklist and notes (see lists/ in the repo). Scripts inside the body don't run on this page, so load it here.
+  document.head.append(Object.assign(document.createElement('script'), { src: '/lists/embed.js' }));
+
   $('ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
 
 })();
