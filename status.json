@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:45:16.933Z",
+  "generatedAt": "2026-12-25T00:51:11.760Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-24T20:45:16.933Z",
-      "lastLiveAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-25T00:51:11.760Z",
+      "lastLiveAt": "2026-12-25T00:51:11.760Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-23T02:41:44.236Z",
-          "lastSeenLiveAt": "2026-12-24T20:45:16.933Z"
+          "lastSeenLiveAt": "2026-12-25T00:51:11.760Z"
         },
         {
           "videoId": "r0pCU3zHsBM",
@@ -278,16 +278,23 @@
     "vatican-news": {
       "current": {
         "state": "live",
-        "videoId": "lO7UM78fxXU",
-        "title": "Santa Messa della Notte di Natale 24 dicembre 2026 - Papa Leone XIV LIS",
-        "url": "https://www.youtube.com/watch?v=lO7UM78fxXU",
-        "thumbnail": "https://i.ytimg.com/vi/lO7UM78fxXU/hqdefault.jpg",
+        "videoId": "r6_6NNEwFgg",
+        "title": "Vatican Media Live",
+        "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
+        "thumbnail": "https://i.ytimg.com/vi/r6_6NNEwFgg/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-24T20:45:16.933Z",
-      "lastLiveAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-25T00:51:11.760Z",
+      "lastLiveAt": "2026-12-25T00:51:11.760Z",
       "history": [
+        {
+          "videoId": "r6_6NNEwFgg",
+          "title": "Vatican Media Live",
+          "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
+          "startedAt": "2026-12-25T00:51:11.760Z",
+          "lastSeenLiveAt": "2026-12-25T00:51:11.760Z"
+        },
         {
           "videoId": "lO7UM78fxXU",
           "title": "Santa Messa della Notte di Natale 24 dicembre 2026 - Papa Leone XIV LIS",
@@ -441,7 +448,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-25T00:51:11.760Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -449,7 +456,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-25T00:51:11.760Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -484,15 +491,9 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "live",
-        "videoId": "F8UfwdQn0qo",
-        "title": "🔴 EN VIVO | Santa Misa de Nochebuena del Papa León – Natividad del Señor | 24 dic 2026",
-        "url": "https://www.youtube.com/watch?v=F8UfwdQn0qo",
-        "thumbnail": "https://i.ytimg.com/vi/F8UfwdQn0qo/hqdefault.jpg",
-        "startedAt": null,
-        "embeddable": true
+        "state": "offline"
       },
-      "checkedAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-25T00:51:11.760Z",
       "lastLiveAt": "2026-12-24T20:45:16.933Z",
       "history": [
         {
@@ -725,7 +726,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-25T00:51:11.760Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
