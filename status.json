@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:17:47.439Z",
+  "generatedAt": "2026-12-28T20:53:52.978Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-28T10:17:47.439Z",
-      "lastLiveAt": "2026-12-28T10:17:47.439Z",
+      "checkedAt": "2026-12-28T20:53:52.978Z",
+      "lastLiveAt": "2026-12-28T20:53:52.978Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-23T02:41:44.236Z",
-          "lastSeenLiveAt": "2026-12-28T10:17:47.439Z"
+          "lastSeenLiveAt": "2026-12-28T20:53:52.978Z"
         },
         {
           "videoId": "r0pCU3zHsBM",
@@ -285,15 +285,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-28T10:17:47.439Z",
-      "lastLiveAt": "2026-12-28T10:17:47.439Z",
+      "checkedAt": "2026-12-28T20:53:52.978Z",
+      "lastLiveAt": "2026-12-28T20:53:52.978Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-25T00:51:11.760Z",
-          "lastSeenLiveAt": "2026-12-28T10:17:47.439Z"
+          "lastSeenLiveAt": "2026-12-28T20:53:52.978Z"
         },
         {
           "videoId": "lO7UM78fxXU",
@@ -448,15 +448,21 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-28T10:17:47.439Z",
+      "checkedAt": "2026-12-28T20:53:52.978Z",
       "lastLiveAt": null,
       "history": []
     },
     "ewtn": {
       "current": {
-        "state": "offline"
+        "state": "upcoming",
+        "videoId": "tcDTK_Qv3O0",
+        "title": "SEEK 2027 | Opening Mass & Keynote Session",
+        "url": "https://www.youtube.com/watch?v=tcDTK_Qv3O0",
+        "thumbnail": "https://i.ytimg.com/vi/tcDTK_Qv3O0/hqdefault.jpg",
+        "scheduledFor": "2027-01-01T22:30:00.000Z",
+        "embeddable": true
       },
-      "checkedAt": "2026-12-28T10:17:47.439Z",
+      "checkedAt": "2026-12-28T20:53:52.978Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -493,7 +499,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-28T10:17:47.439Z",
+      "checkedAt": "2026-12-28T20:53:52.978Z",
       "lastLiveAt": "2026-12-24T20:45:16.933Z",
       "history": [
         {
@@ -726,7 +732,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-28T10:17:47.439Z",
+      "checkedAt": "2026-12-28T20:53:52.978Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
