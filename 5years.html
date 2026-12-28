@@ -17,6 +17,18 @@ h1{font-size:1.4rem;font-weight:400;font-style:italic;color:#f2b8a0}
 .bar{height:6px;border-radius:3px;background:#ffffff24;overflow:hidden}
 #f{height:100%;width:0;background:#f2a488}
 .e{display:flex;justify-content:space-between;margin-top:12px;font-size:.9rem;color:#e3c3b8}
+form{margin-top:56px;display:flex;gap:8px}
+input[type=password]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px;border:1px solid #ffffff40;border-radius:8px;background:#ffffff12;color:inherit}
+input::placeholder{color:#cfaea6}
+button{font:inherit;padding:12px 18px;border:0;border-radius:8px;background:#f2a488;color:#2a1020;cursor:pointer}
+#msg{min-height:1.5em;margin-top:10px;font-size:.95rem;color:#e3c3b8}
+#in{text-align:left;margin-top:56px}
+#in p{line-height:1.6;margin-bottom:16px;font-size:1.1rem}
+#in h2{font-weight:400;font-style:italic;color:#f2b8a0;margin:36px 0 8px}
+#in label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ffffff1f;line-height:1.4;cursor:pointer}
+#in input{width:20px;height:20px;flex:none;accent-color:#f2a488}
+#in input:checked+span{opacity:.6;text-decoration:line-through}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -27,6 +39,9 @@ h1{font-size:1.4rem;font-weight:400;font-style:italic;color:#f2b8a0}
 <div class="t"><div><b id="h">00</b><span class="l">hours</span></div><div><b id="m">00</b><span class="l">minutes</span></div><div><b id="s">00</b><span class="l">seconds</span></div></div>
 <div class="bar"><div id="f"></div></div>
 <div class="e"><span>Oct 17, 2026</span><span id="p"></span><span>Oct 17, 2031</span></div>
+<form id="lock"><input type="password" id="pw" placeholder="Passphrase" aria-label="Passphrase" autocomplete="off" autocapitalize="none"><button>Open</button></form>
+<div id="msg" role="status"></div>
+<section id="in" hidden></section>
 </main>
 <script>
 // Midnight Eastern (daylight time) on both dates
@@ -41,6 +56,21 @@ function tick(){
   $('f').style.width=p+'%';$('p').textContent=p.toFixed(1)+'%';
 }
 tick();setInterval(tick,1000);
+const E={"s": "cLqzEA/+aOTUZsfsFawYfg==", "i": "CXsz/tWzXKmT3Pja", "c": "nIWCODutfniM59KkzFWvWVj8h0/7zBcn+bpi564ls8/jQWO/0zLeO01ZnKHksS7DH0mcfh65Q3KN/RX+q0xKC4/iEeS4J0oq9PB+fxjys+juBr6aWRZ+UXwgy3fDMnUkY6AlNdbQ9jo+Xpjd+KqZhxkPjlPsPJVeB5+RZ6qHvDdQ741jUhNScMPxR8y+ckY2MBDPgUmifoR/NToW1BGyHcgPpJ/OYXRRLkwWWdtJnV+8EwzOAsrLfggWF4bKnPsnnc8JNr4emXtTqLjCAdO3jn8JQYg+auQMlSiJbv7GB3m7ZZ4Eijh8liO/4YFDJjmcQGR9VHI6mMIgSGpbrxD/ws71HqbaxHtlxcNpM6IgnpmbO0MBAHT9BNKhKo2cHkgNoDnPT+M46Q+HJaEZRgmgilKgbCfK1l2VHMamBr+C0W8jW6luEUEaO6yRuGngrghuD+3p3DMC09R+Szhgp5okjVlOn+mYESxE3qh8t+pMrJL04F0/D8A+y2igTGxyKnFA7FWZGFMrCkxDcTBozKtsRoXNJysMwVBzXsWcM9ggdW4hAaxSECodjHmXfb9op2emhz/nfbKs1e2e/79m580lh6b+X6O3FQyjNPJztn7vQp7nAZvBMl+yGtssGELWwTx7JZUOk1Avow0CBTI2P7bJXO+tS5CqtfI53soQGNcEfVSPjg1t2Ti4HkMoGtrzDC7zw18PnUYK0ueX+42hfnJattO1V6obDNuqJhoZqNdUoDtrz6awSfHAxuPrUoSH8J8yVfWoUMaDiqxXD2MW73QTTouj75FnujncITHHmkspThciz8ufIECUVsVOgMJFmBgGn0hmCVUVP14AutK6TlKgO/CPX7VHmLuoMQyfG/LMxgA8t2x/nXKi5FIw1DJ3vQvSrnsjVf32br+9CrtajSBMr2RgOdwQR6ApXC9xzsztTNr7UeSWkrKX0/j8CYOI7UjRqwhHbMQBKl/JM6jz7gTt+5asNuzd2wotMeasw4RzNFPAPbJZx3RAHRkNygFCACbKKGlo3lcjhC2ye5nc6INOqlDIbPN6o53f29QtYjMxrc8SqWJedAGlAhKBbC1fBxmScs4H6TVEWmKVUJey1zFPoZpEcY0aYjqTlm2qZck0FIq5MgbyEJnmzFmAD3HrUtbSRrHcWG7oFHDyc7OQoDALW6vzGdH+JVD2Mj4KvwxltwPNq+fAKEVot3d9kI6wxy8EY9idPS4ApZ9efhPl+e2CQ5ETJfIlEh1ykfxmcrrJsZAN+fDqFp3y6rtLeAK5MT8S/PkCFPmRjy0cPt+A"},U=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),K='5y';
+let done={};try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+$('lock').onsubmit=async e=>{
+  e.preventDefault();$('msg').textContent='Opening…';
+  try{
+    const k=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+    const a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:U(E.s),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:U(E.i)},a,U(E.c))));
+    const n=$('in'),add=(t,x,p=n)=>{const q=document.createElement(t);if(x)q.textContent=x;p.append(q);return q};
+    o.story.forEach(x=>add('p',x));add('h2',o.title);
+    o.list.forEach((x,i)=>{const l=add('label'),c=add('input','',l);c.type='checkbox';c.checked=!!done[i];add('span',x,l);
+      c.onchange=()=>{done[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}}});
+    $('pw').value='';$('lock').hidden=true;$('msg').textContent='';n.hidden=false;
+  }catch(e){$('msg').textContent="That passphrase didn't work."}
+};
 </script>
 </body>
 </html>
