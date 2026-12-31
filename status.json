@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:19:56.217Z",
+  "generatedAt": "2026-12-31T16:31:41.862Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-31T08:19:56.217Z",
-      "lastLiveAt": "2026-12-31T08:19:56.217Z",
+      "checkedAt": "2026-12-31T16:31:41.862Z",
+      "lastLiveAt": "2026-12-31T16:31:41.862Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2026-12-31T01:27:16.052Z",
-          "lastSeenLiveAt": "2026-12-31T08:19:56.217Z"
+          "lastSeenLiveAt": "2026-12-31T16:31:41.862Z"
         },
         {
           "videoId": "X1AoyxmmbrQ",
@@ -292,16 +292,23 @@
     "vatican-news": {
       "current": {
         "state": "live",
-        "videoId": "r6_6NNEwFgg",
-        "title": "Vatican Media Live",
-        "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
-        "thumbnail": "https://i.ytimg.com/vi/r6_6NNEwFgg/hqdefault.jpg",
+        "videoId": "-q-veLrgpZQ",
+        "title": "Vespri e Te Deum, 31 dicembre 2026 – Papa Leone XIV LIS",
+        "url": "https://www.youtube.com/watch?v=-q-veLrgpZQ",
+        "thumbnail": "https://i.ytimg.com/vi/-q-veLrgpZQ/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-31T08:19:56.217Z",
-      "lastLiveAt": "2026-12-31T08:19:56.217Z",
+      "checkedAt": "2026-12-31T16:31:41.862Z",
+      "lastLiveAt": "2026-12-31T16:31:41.862Z",
       "history": [
+        {
+          "videoId": "-q-veLrgpZQ",
+          "title": "Vespri e Te Deum, 31 dicembre 2026 – Papa Leone XIV LIS",
+          "url": "https://www.youtube.com/watch?v=-q-veLrgpZQ",
+          "startedAt": "2026-12-31T16:31:41.862Z",
+          "lastSeenLiveAt": "2026-12-31T16:31:41.862Z"
+        },
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
@@ -462,7 +469,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-31T08:19:56.217Z",
+      "checkedAt": "2026-12-31T16:31:41.862Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -476,7 +483,7 @@
         "scheduledFor": "2027-01-01T22:30:00.000Z",
         "embeddable": true
       },
-      "checkedAt": "2026-12-31T08:19:56.217Z",
+      "checkedAt": "2026-12-31T16:31:41.862Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -511,11 +518,24 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "offline"
+        "state": "live",
+        "videoId": "LVzSqHD0Auc",
+        "title": "🔴 EN VIVO | Primeras Vísperas y Te Deum de acción de gracias | 31 de diciembre de 2025",
+        "url": "https://www.youtube.com/watch?v=LVzSqHD0Auc",
+        "thumbnail": "https://i.ytimg.com/vi/LVzSqHD0Auc/hqdefault.jpg",
+        "startedAt": null,
+        "embeddable": true
       },
-      "checkedAt": "2026-12-31T08:19:56.217Z",
-      "lastLiveAt": "2026-12-24T20:45:16.933Z",
+      "checkedAt": "2026-12-31T16:31:41.862Z",
+      "lastLiveAt": "2026-12-31T16:31:41.862Z",
       "history": [
+        {
+          "videoId": "LVzSqHD0Auc",
+          "title": "🔴 EN VIVO | Primeras Vísperas y Te Deum de acción de gracias | 31 de diciembre de 2025",
+          "url": "https://www.youtube.com/watch?v=LVzSqHD0Auc",
+          "startedAt": "2026-12-31T16:31:41.862Z",
+          "lastSeenLiveAt": "2026-12-31T16:31:41.862Z"
+        },
         {
           "videoId": "F8UfwdQn0qo",
           "title": "🔴 EN VIVO | Santa Misa de Nochebuena del Papa León – Natividad del Señor | 24 dic 2026",
@@ -746,7 +766,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-31T08:19:56.217Z",
+      "checkedAt": "2026-12-31T16:31:41.862Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
