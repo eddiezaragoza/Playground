@@ -1,19 +1,26 @@
 {
-  "generatedAt": "2026-12-31T22:08:45.010Z",
+  "generatedAt": "2027-01-01T02:41:14.643Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
         "state": "live",
-        "videoId": "ChzLdtJ8Jso",
-        "title": "Friday 1st January 2027 - St Benedict's, Melbourne. Welcome!",
-        "url": "https://www.youtube.com/watch?v=ChzLdtJ8Jso",
-        "thumbnail": "https://i.ytimg.com/vi/ChzLdtJ8Jso/hqdefault.jpg",
+        "videoId": "qz8YE61BoXM",
+        "title": "Perpetual Adoration live from St Benedict's, Melbourne",
+        "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
+        "thumbnail": "https://i.ytimg.com/vi/qz8YE61BoXM/hqdefault.jpg",
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-31T22:08:45.010Z",
-      "lastLiveAt": "2026-12-31T22:08:45.010Z",
+      "checkedAt": "2027-01-01T02:41:14.643Z",
+      "lastLiveAt": "2027-01-01T02:41:14.643Z",
       "history": [
+        {
+          "videoId": "qz8YE61BoXM",
+          "title": "Perpetual Adoration live from St Benedict's, Melbourne",
+          "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
+          "startedAt": "2027-01-01T02:41:14.643Z",
+          "lastSeenLiveAt": "2027-01-01T02:41:14.643Z"
+        },
         {
           "videoId": "ChzLdtJ8Jso",
           "title": "Friday 1st January 2027 - St Benedict's, Melbourne. Welcome!",
@@ -286,13 +293,6 @@
           "url": "https://www.youtube.com/watch?v=VGPNzgBsZRQ",
           "startedAt": "2026-10-13T23:50:45.586Z",
           "lastSeenLiveAt": "2026-10-14T02:59:41.779Z"
-        },
-        {
-          "videoId": "qz8YE61BoXM",
-          "title": "Perpetual Adoration live from St Benedict's, Melbourne",
-          "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
-          "startedAt": "2026-10-10T03:15:48.158Z",
-          "lastSeenLiveAt": "2026-10-13T20:31:22.791Z"
         }
       ]
     },
@@ -306,15 +306,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2026-12-31T22:08:45.010Z",
-      "lastLiveAt": "2026-12-31T22:08:45.010Z",
+      "checkedAt": "2027-01-01T02:41:14.643Z",
+      "lastLiveAt": "2027-01-01T02:41:14.643Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-31T22:08:45.010Z",
-          "lastSeenLiveAt": "2026-12-31T22:08:45.010Z"
+          "lastSeenLiveAt": "2027-01-01T02:41:14.643Z"
         },
         {
           "videoId": "-q-veLrgpZQ",
@@ -483,7 +483,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-31T22:08:45.010Z",
+      "checkedAt": "2027-01-01T02:41:14.643Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -497,7 +497,7 @@
         "scheduledFor": "2027-01-01T22:30:00.000Z",
         "embeddable": true
       },
-      "checkedAt": "2026-12-31T22:08:45.010Z",
+      "checkedAt": "2027-01-01T02:41:14.643Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -534,7 +534,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-31T22:08:45.010Z",
+      "checkedAt": "2027-01-01T02:41:14.643Z",
       "lastLiveAt": "2026-12-31T16:31:41.862Z",
       "history": [
         {
@@ -774,7 +774,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2026-12-31T22:08:45.010Z",
+      "checkedAt": "2027-01-01T02:41:14.643Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
