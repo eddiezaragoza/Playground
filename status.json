@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T18:18:18.009Z",
+  "generatedAt": "2027-01-01T23:51:06.126Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-01T18:18:18.009Z",
-      "lastLiveAt": "2027-01-01T18:18:18.009Z",
+      "checkedAt": "2027-01-01T23:51:06.126Z",
+      "lastLiveAt": "2027-01-01T23:51:06.126Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2027-01-01T02:41:14.643Z",
-          "lastSeenLiveAt": "2027-01-01T18:18:18.009Z"
+          "lastSeenLiveAt": "2027-01-01T23:51:06.126Z"
         },
         {
           "videoId": "ChzLdtJ8Jso",
@@ -306,15 +306,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-01T18:18:18.009Z",
-      "lastLiveAt": "2027-01-01T18:18:18.009Z",
+      "checkedAt": "2027-01-01T23:51:06.126Z",
+      "lastLiveAt": "2027-01-01T23:51:06.126Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-31T22:08:45.010Z",
-          "lastSeenLiveAt": "2027-01-01T18:18:18.009Z"
+          "lastSeenLiveAt": "2027-01-01T23:51:06.126Z"
         },
         {
           "videoId": "-q-veLrgpZQ",
@@ -483,23 +483,30 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-01T18:18:18.009Z",
+      "checkedAt": "2027-01-01T23:51:06.126Z",
       "lastLiveAt": null,
       "history": []
     },
     "ewtn": {
       "current": {
-        "state": "upcoming",
+        "state": "live",
         "videoId": "tcDTK_Qv3O0",
         "title": "SEEK 2027 | Opening Mass & Keynote Session",
         "url": "https://www.youtube.com/watch?v=tcDTK_Qv3O0",
         "thumbnail": "https://i.ytimg.com/vi/tcDTK_Qv3O0/hqdefault.jpg",
-        "scheduledFor": "2027-01-01T22:30:00.000Z",
+        "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-01T18:18:18.009Z",
-      "lastLiveAt": "2026-10-31T16:08:05.909Z",
+      "checkedAt": "2027-01-01T23:51:06.126Z",
+      "lastLiveAt": "2027-01-01T23:51:06.126Z",
       "history": [
+        {
+          "videoId": "tcDTK_Qv3O0",
+          "title": "SEEK 2027 | Opening Mass & Keynote Session",
+          "url": "https://www.youtube.com/watch?v=tcDTK_Qv3O0",
+          "startedAt": "2027-01-01T23:51:06.126Z",
+          "lastSeenLiveAt": "2027-01-01T23:51:06.126Z"
+        },
         {
           "videoId": "T5JebbrQjo8",
           "title": "Georgia Martyrs Holy Mass & Beatification",
@@ -534,7 +541,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-01T18:18:18.009Z",
+      "checkedAt": "2027-01-01T23:51:06.126Z",
       "lastLiveAt": "2027-01-01T10:17:40.560Z",
       "history": [
         {
@@ -781,7 +788,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-01T18:18:18.009Z",
+      "checkedAt": "2027-01-01T23:51:06.126Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
