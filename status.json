@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T10:17:40.560Z",
+  "generatedAt": "2027-01-01T18:18:18.009Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-01T10:17:40.560Z",
-      "lastLiveAt": "2027-01-01T10:17:40.560Z",
+      "checkedAt": "2027-01-01T18:18:18.009Z",
+      "lastLiveAt": "2027-01-01T18:18:18.009Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2027-01-01T02:41:14.643Z",
-          "lastSeenLiveAt": "2027-01-01T10:17:40.560Z"
+          "lastSeenLiveAt": "2027-01-01T18:18:18.009Z"
         },
         {
           "videoId": "ChzLdtJ8Jso",
@@ -306,15 +306,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-01T10:17:40.560Z",
-      "lastLiveAt": "2027-01-01T10:17:40.560Z",
+      "checkedAt": "2027-01-01T18:18:18.009Z",
+      "lastLiveAt": "2027-01-01T18:18:18.009Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-31T22:08:45.010Z",
-          "lastSeenLiveAt": "2027-01-01T10:17:40.560Z"
+          "lastSeenLiveAt": "2027-01-01T18:18:18.009Z"
         },
         {
           "videoId": "-q-veLrgpZQ",
@@ -483,7 +483,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-01T10:17:40.560Z",
+      "checkedAt": "2027-01-01T18:18:18.009Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -497,7 +497,7 @@
         "scheduledFor": "2027-01-01T22:30:00.000Z",
         "embeddable": true
       },
-      "checkedAt": "2027-01-01T10:17:40.560Z",
+      "checkedAt": "2027-01-01T18:18:18.009Z",
       "lastLiveAt": "2026-10-31T16:08:05.909Z",
       "history": [
         {
@@ -532,15 +532,9 @@
     },
     "ewtn-espanol": {
       "current": {
-        "state": "live",
-        "videoId": "gxU_nW_G43k",
-        "title": "🔴 EN VIVO | Santa Misa del Papa León en la solemnidad de María, Madre de Dios | 1 de enero de 2027",
-        "url": "https://www.youtube.com/watch?v=gxU_nW_G43k",
-        "thumbnail": "https://i.ytimg.com/vi/gxU_nW_G43k/hqdefault.jpg",
-        "startedAt": null,
-        "embeddable": true
+        "state": "offline"
       },
-      "checkedAt": "2027-01-01T10:17:40.560Z",
+      "checkedAt": "2027-01-01T18:18:18.009Z",
       "lastLiveAt": "2027-01-01T10:17:40.560Z",
       "history": [
         {
@@ -787,7 +781,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-01T10:17:40.560Z",
+      "checkedAt": "2027-01-01T18:18:18.009Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
