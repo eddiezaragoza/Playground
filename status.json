@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T04:22:49.101Z",
+  "generatedAt": "2027-01-02T11:39:49.357Z",
   "channels": {
     "st-benedicts-burwood": {
       "current": {
@@ -11,15 +11,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-02T04:22:49.101Z",
-      "lastLiveAt": "2027-01-02T04:22:49.101Z",
+      "checkedAt": "2027-01-02T11:39:49.357Z",
+      "lastLiveAt": "2027-01-02T11:39:49.357Z",
       "history": [
         {
           "videoId": "qz8YE61BoXM",
           "title": "Perpetual Adoration live from St Benedict's, Melbourne",
           "url": "https://www.youtube.com/watch?v=qz8YE61BoXM",
           "startedAt": "2027-01-01T02:41:14.643Z",
-          "lastSeenLiveAt": "2027-01-02T04:22:49.101Z"
+          "lastSeenLiveAt": "2027-01-02T11:39:49.357Z"
         },
         {
           "videoId": "ChzLdtJ8Jso",
@@ -306,15 +306,15 @@
         "startedAt": null,
         "embeddable": true
       },
-      "checkedAt": "2027-01-02T04:22:49.101Z",
-      "lastLiveAt": "2027-01-02T04:22:49.101Z",
+      "checkedAt": "2027-01-02T11:39:49.357Z",
+      "lastLiveAt": "2027-01-02T11:39:49.357Z",
       "history": [
         {
           "videoId": "r6_6NNEwFgg",
           "title": "Vatican Media Live",
           "url": "https://www.youtube.com/watch?v=r6_6NNEwFgg",
           "startedAt": "2026-12-31T22:08:45.010Z",
-          "lastSeenLiveAt": "2027-01-02T04:22:49.101Z"
+          "lastSeenLiveAt": "2027-01-02T11:39:49.357Z"
         },
         {
           "videoId": "-q-veLrgpZQ",
@@ -483,7 +483,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-02T04:22:49.101Z",
+      "checkedAt": "2027-01-02T11:39:49.357Z",
       "lastLiveAt": null,
       "history": []
     },
@@ -497,7 +497,7 @@
         "scheduledFor": "2027-01-02T15:30:00.000Z",
         "embeddable": true
       },
-      "checkedAt": "2027-01-02T04:22:49.101Z",
+      "checkedAt": "2027-01-02T11:39:49.357Z",
       "lastLiveAt": "2027-01-01T23:51:06.126Z",
       "history": [
         {
@@ -541,7 +541,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-02T04:22:49.101Z",
+      "checkedAt": "2027-01-02T11:39:49.357Z",
       "lastLiveAt": "2027-01-01T10:17:40.560Z",
       "history": [
         {
@@ -788,7 +788,7 @@
       "current": {
         "state": "offline"
       },
-      "checkedAt": "2027-01-02T04:22:49.101Z",
+      "checkedAt": "2027-01-02T11:39:49.357Z",
       "lastLiveAt": "2026-12-11T20:09:58.731Z",
       "history": [
         {
